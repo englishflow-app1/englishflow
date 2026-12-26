@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="manifest" href="./manifest.json">
+    <title>EnglishFlow — تعلم الإنجليزية من A1 إلى C1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Tajawal', 'Inter', system-ui, sans-serif; }
+        [dir="ltr"] body { font-family: 'Inter', 'Tajawal', system-ui, sans-serif; }
+        .fade-in { animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-500 flex items-center justify-center text-white font-extrabold text-lg shadow">
+                    EF
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold leading-tight">EnglishFlow</h1>
+                    <p id="app-subtitle" class="text-xs text-slate-500 dark:text-slate-400">A1 → C1 • مجاني ومحلي 100%</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- XP & Streak -->
+                <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs font-bold text-amber-700 dark:text-amber-300">
+                    <span>🔥 <span id="streak-count">0</span></span>
+                    <span class="opacity-40">|</span>
+                    <span>⭐ <span id="xp-count">0</span> XP</span>
+                </div>
+
+                <!-- Daily Goal Button -->
+                <button id="daily-goal-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:opacity-80 transition cursor-pointer">
+                    ⏱️ 5 د
+                </button>
+
+                <!-- Accent Toggle -->
+                <button id="accent-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-indigo-100 dark:hover:bg-indigo-950 transition cursor-pointer">
+                    🇺🇸 US
+                </button>
+
+                <!-- Language Switcher -->
+                <div class="flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 text-xs font-bold">
+                    <button type="button" data-lang="ar" class="lang-btn px-2 py-1 rounded-lg cursor-pointer">AR</button>
+                    <button type="button" data-lang="fr" class="lang-btn px-2 py-1 rounded-lg cursor-pointer">FR</button>
+                    <button type="button" data-lang="es" class="lang-btn px-2 py-1 rounded-lg cursor-pointer">ES</button>
+                </div>
+
+                <!-- Dark Mode -->
+                <button id="theme-btn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-sm hover:opacity-80 transition cursor-pointer" title="Mode sombre">
+                    🌙
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-3 sm:px-6 py-5 space-y-5">
+
+        <!-- Word of the Day + Quick Actions -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Word of the Day -->
+            <div class="md:col-span-2 rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-blue-600 text-white p-5 shadow-lg relative overflow-hidden">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span id="wotd-label" class="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">كلمة اليوم</span>
+                    <div class="flex items-center gap-1.5">
+                        <button id="wotd-speak" type="button" class="px-2.5 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold cursor-pointer transition">🔊 استماع</button>
+                        <button id="wotd-slow" type="button" class="px-2.5 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold cursor-pointer transition">🐢 بطيء</button>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <div class="flex flex-wrap items-baseline gap-3">
+                        <h2 id="wotd-word" class="text-2xl sm:text-3xl font-extrabold" dir="ltr">Consistent</h2>
+                        <span id="wotd-tr" class="text-base sm:text-lg font-semibold text-indigo-100">مواظب / ثابت</span>
+                    </div>
+                    <p id="wotd-ex" class="mt-2 text-sm text-indigo-50/95" dir="ltr">"Consistent daily practice builds fluency."</p>
+                </div>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="flex flex-col gap-2.5 justify-center">
+                <button id="daily-challenge-btn" type="button" class="w-full py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow transition cursor-pointer flex items-center justify-center gap-2">
+                    ⚡ تحدي اليوم (3 أسئلة)
+                </button>
+                <button id="placement-test-btn" type="button" class="w-full py-3 px-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 font-bold text-sm shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+                    🎯 تحديد المستوى
+                </button>
+                <button id="dialogues-btn" type="button" class="w-full py-3 px-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 font-bold text-sm shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+                    💬 محادثات يومية
+                </button>
+            </div>
+        </section>
+
+        <!-- Level Selector -->
+        <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <h3 id="choose-level-title" class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">اختر مستواك</h3>
+            <div id="levels-bar" class="grid grid-cols-5 gap-2"></div>
+        </section>
+
+        <!-- Tabs -->
+        <section class="flex flex-wrap gap-2" id="tabs-bar"></section>
+
+        <!-- Active Content Area -->
+        <section id="content-area" class="fade-in rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm min-h-[300px]"></section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="app-footer" class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+        EnglishFlow © 2026 — جميع البيانات محفوظة محلياً في جهازك 100%
+    </footer>
+
+    <!-- Modal: Daily Challenge -->
+    <div id="dc-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="dc-title" class="text-lg font-extrabold">⚡ تحدي اليوم</h3>
+                <button id="dc-close" type="button" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold cursor-pointer">✕</button>
+            </div>
+            <div id="dc-body"></div>
+        </div>
+    </div>
+
+    <!-- Modal: Placement Test -->
+    <div id="pt-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="pt-title" class="text-lg font-extrabold">🎯 اختبار تحديد المستوى</h3>
+                <button id="pt-close" type="button" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold cursor-pointer">✕</button>
+            </div>
+            <div id="pt-body"></div>
+        </div>
+    </div>
+
+    <!-- Modal: Daily Dialogues -->
+    <div id="dlg-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="dlg-title" class="text-lg font-extrabold">💬 محادثات يومية</h3>
+                <button id="dlg-close" type="button" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold cursor-pointer">✕</button>
+            </div>
+            <div id="dlg-body" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <script>
+        // === UI TRANSLATIONS ===
+        const UI = {
+            ar: {
+                dir: 'rtl', subtitle: 'A1 → C1 • مجاني ومحلي 100%', wotd: 'كلمة اليوم',
+                listen: '🔊 استماع', slow: '🐢 بطيء', dcBtn: '⚡ تحدي اليوم (3 أسئلة)',
+                ptBtn: '🎯 تحديد المستوى', dlgBtn: '💬 محادثات يومية', chooseLevel: 'اختر مستواك',
+                dcTitle: '⚡ تحدي اليوم', ptTitle: '🎯 اختبار تحديد المستوى', dlgTitle: '💬 محادثات يومية',
+                goalUnit: 'د', series: 'السلسلة',
+                tabs: {
+                    vocab: 'المفردات',
+                    fav: 'المفضلة',
+                    grammar: 'القواعد',
+                    verbs: 'الأفعال الشاذة',
+                    complete: 'أكمل الجمل',
+                    build: 'رتب الجمل',
+                    dictation: 'الاستماع والكتابة',
+                    reading: 'نصوص وفهم',
+                    quiz: 'الاختبار',
+                    privacy: 'الخصوصية والنسخ'
+                },
+                noFav: 'لا توجد كلمات في المفضلة بعد. اضغط على النجمة ★ بجانب أي كلمة لحفظها هنا!',
+                translation: 'الترجمة', listenAll: '🔊 استمع للحوار كاملاً',
+                dcDone: 'أحسنت! أكملت تحدي اليوم وحصلت على +30 XP 🎉',
+                ptResult: 'المستوى الأنسب لك هو:', goLevel: 'انتقل إلى المستوى',
+                correct: 'إجابة صحيحة! أحسنت ✅', wrong: 'إجابة غير صحيحة ❌', next: 'التالي →',
+                gMcqTitle: 'تمارين التطبيق', gMistakesTitle: 'أوجد الخطأ وصححه', gShowFix: '✓ إظهار التصحيح',
+                qPass: '🎉 أحسنت! مستوى ممتاز!', qRetryMsg: '💪 واصل التدريب وستتحسن بسرعة!', qRestart: '↺ إعادة الاختبار',
+                privacyDesc: 'جميع بياناتك وتقدمك (النقاط، السلسلة اليومية، والمفضلة) محفوظة محلياً داخل جهازك فقط (100% Local). لا نرسل أي معلومات لأي خادم خارجي.',
+                exportJson: '📥 تصدير التقدم (JSON)', resetState: '🗑️ إعادة التعيين',
+                footer: 'EnglishFlow © 2026 — جميع البيانات محفوظة محلياً في جهازك 100%'
+            },
+            fr: {
+                dir: 'ltr', subtitle: 'A1 → C1 • Gratuit & 100% local', wotd: 'Mot du jour',
+                listen: '🔊 Écouter', slow: '🐢 Lent', dcBtn: '⚡ Défi du jour (3)',
+                ptBtn: '🎯 Test de niveau', dlgBtn: '💬 Dialogues', chooseLevel: 'Choisissez votre niveau',
+                dcTitle: '⚡ Défi du jour', ptTitle: '🎯 Test de niveau', dlgTitle: '💬 Dialogues du quotidien',
+                goalUnit: 'min', series: 'Série',
+                tabs: {
+                    vocab: 'Vocabulaire',
+                    fav: 'Favoris',
+                    grammar: 'Grammaire',
+                    verbs: 'Verbes irréguliers',
+                    complete: 'Compléter',
+                    build: 'Construire',
+                    dictation: 'Dictée',
+                    reading: 'Textes',
+                    quiz: 'Quiz',
+                    privacy: 'Confidentialité'
+                },
+                noFav: 'Aucun favori pour le moment. Cliquez sur ★ pour sauvegarder un mot !',
+                translation: 'Traduction', listenAll: '🔊 Écouter tout le dialogue',
+                dcDone: 'Bravo ! Défi du jour réussi : +30 XP 🎉',
+                ptResult: 'Votre niveau recommandé est :', goLevel: 'Aller au niveau',
+                correct: 'Bonne réponse ! ✅', wrong: 'Mauvaise réponse ❌', next: 'Suivant →',
+                gMcqTitle: 'Exercices pratiques', gMistakesTitle: 'Trouvez et corrigez l’erreur', gShowFix: '✓ Afficher la correction',
+                qPass: '🎉 Bravo ! Excellent niveau !', qRetryMsg: '💪 Continuez à pratiquer, vous allez progresser vite !', qRestart: '↺ Recommencer le quiz',
+                privacyDesc: 'Toutes vos données et votre progression (points XP, série quotidienne et favoris) sont enregistrées localement sur votre appareil uniquement (100 % local). Aucune information n’est envoyée vers un serveur externe.',
+                exportJson: '📥 Exporter la progression (JSON)', resetState: '🗑️ Réinitialiser',
+                footer: 'EnglishFlow © 2026 — Toutes les données sont stockées localement sur votre appareil (100 %)'
+            },
+            es: {
+                dir: 'ltr', subtitle: 'A1 → C1 • Gratis y 100% local', wotd: 'Palabra del día',
+                listen: '🔊 Escuchar', slow: '🐢 Lento', dcBtn: '⚡ Reto diario (3)',
+                ptBtn: '🎯 Test de nivel', dlgBtn: '💬 Diálogos', chooseLevel: 'Elige tu nivel',
+                dcTitle: '⚡ Reto diario', ptTitle: '🎯 Test de nivel', dlgTitle: '💬 Diálogos diarios',
+                goalUnit: 'min', series: 'Serie',
+                tabs: {
+                    vocab: 'Vocabulario',
+                    fav: 'Favoritos',
+                    grammar: 'Gramática',
+                    verbs: 'Verbos irregulares',
+                    complete: 'Completar',
+                    build: 'Construir',
+                    dictation: 'Dictado',
+                    reading: 'Textos',
+                    quiz: 'Quiz',
+                    privacy: 'Privacidad'
+                },
+                noFav: 'Aún no hay favoritos. Pulsa ★ junto a cualquier palabra para guardarla.',
+                translation: 'Traducción', listenAll: '🔊 Escuchar todo el diálogo',
+                dcDone: '¡Excelente! Reto diario completado: +30 XP 🎉',
+                ptResult: 'Tu nivel recomendado es:', goLevel: 'Ir al nivel',
+                correct: '¡Correcto! ✅', wrong: 'Incorrecto ❌', next: 'Siguiente →',
+                gMcqTitle: 'Ejercicios prácticos', gMistakesTitle: 'Encuentra y corrige el error', gShowFix: '✓ Mostrar la corrección',
+                qPass: '🎉 ¡Excelente! ¡Muy buen nivel!', qRetryMsg: '💪 ¡Sigue practicando y mejorarás rápido!', qRestart: '↺ Repetir el quiz',
+                privacyDesc: 'Todos tus datos y tu progreso (puntos XP, racha diaria y favoritos) se guardan únicamente de forma local en tu dispositivo (100 % local). No se envía ninguna información a ningún servidor externo.',
+                exportJson: '📥 Exportar progreso (JSON)', resetState: '🗑️ Restablecer',
+                footer: 'EnglishFlow © 2026 — Todos los datos se guardan localmente en tu dispositivo (100 %)'
+            }
+        };
+
+        const LEVELS = [
+            { id: 'A1', ar: 'مبتدئ', fr: 'Débutant', es: 'Principiante' },
+            { id: 'A2', ar: 'أساسي', fr: 'Élémentaire', es: 'Elemental' },
+            { id: 'B1', ar: 'متوسط', fr: 'Intermédiaire', es: 'Intermedio' },
+            { id: 'B2', ar: 'متقدم', fr: 'Avancé', es: 'Avanzado' },
+            { id: 'C1', ar: 'متقن', fr: 'Autonome', es: 'Experto' }
+        ];
+
+        // === VOCABULARY (SÉRIES DE 10) ===
+        const VOCAB = {
+            A1: [
+                { en: 'water', ar: 'ماء', fr: 'eau', es: 'agua', ex: 'I drink water every day.' },
+                { en: 'bread', ar: 'خبز', fr: 'pain', es: 'pan', ex: 'Fresh bread every morning.' },
+                { en: 'house', ar: 'منزل', fr: 'maison', es: 'casa', ex: 'My house is small.' },
+                { en: 'school', ar: 'مدرسة', fr: 'école', es: 'escuela', ex: 'She goes to school.' },
+                { en: 'book', ar: 'كتاب', fr: 'livre', es: 'libro', ex: 'Read this book.' },
+                { en: 'time', ar: 'وقت / ساعة', fr: 'temps / heure', es: 'tiempo / hora', ex: 'What time is it?' },
+                { en: 'friend', ar: 'صديق', fr: 'ami', es: 'amigo', ex: 'He is my best friend.' },
+                { en: 'city', ar: 'مدينة', fr: 'ville', es: 'ciudad', ex: 'I love this city.' },
+                { en: 'morning', ar: 'صباح', fr: 'matin', es: 'mañana', ex: 'Good morning!' },
+                { en: 'family', ar: 'عائلة', fr: 'famille', es: 'familia', ex: 'I love my family.' },
+                { en: 'food', ar: 'طعام', fr: 'nourriture', es: 'comida', ex: 'The food is delicious.' },
+                { en: 'coffee', ar: 'قهوة', fr: 'café', es: 'café', ex: 'One cup of coffee, please.' },
+                { en: 'money', ar: 'مال', fr: 'argent', es: 'dinero', ex: 'Save your money.' },
+                { en: 'work', ar: 'عمل', fr: 'travail', es: 'trabajo', ex: 'I start work at 8 AM.' },
+                { en: 'phone', ar: 'هاتف', fr: 'téléphone', es: 'teléfono', ex: 'Where is my phone?' },
+                { en: 'street', ar: 'شارع', fr: 'rue', es: 'calle', ex: 'Turn left on this street.' },
+                { en: 'happy', ar: 'سعيد', fr: 'heureux', es: 'feliz', ex: 'I am happy today.' },
+                { en: 'tired', ar: 'متعب', fr: 'fatigué', es: 'cansado', ex: 'She is very tired.' },
+                { en: 'today', ar: 'اليوم', fr: "aujourd'hui", es: 'hoy', ex: 'Today is Monday.' },
+                { en: 'tomorrow', ar: 'غداً', fr: 'demain', es: 'mañana', ex: 'See you tomorrow!' },
+                { en: 'door', ar: 'باب', fr: 'porte', es: 'puerta', ex: 'Please close the door.' },
+                { en: 'window', ar: 'نافذة', fr: 'fenêtre', es: 'ventana', ex: 'Open the window, please.' },
+                { en: 'table', ar: 'طاولة', fr: 'table', es: 'mesa', ex: 'The book is on the table.' },
+                { en: 'chair', ar: 'كرسي', fr: 'chaise', es: 'silla', ex: 'Sit on this chair.' },
+                { en: 'room', ar: 'غرفة', fr: 'chambre / pièce', es: 'habitación', ex: 'My room is clean.' },
+                { en: 'car', ar: 'سيارة', fr: 'voiture', es: 'coche', ex: 'He drives a blue car.' },
+                { en: 'bus', ar: 'حافلة', fr: 'bus', es: 'autobús', ex: 'I take the bus to work.' },
+                { en: 'name', ar: 'اسم', fr: 'nom', es: 'nombre', ex: 'What is your name?' },
+                { en: 'night', ar: 'ليل', fr: 'nuit', es: 'noche', ex: 'Good night, sleep well.' },
+                { en: 'week', ar: 'أسبوع', fr: 'semaine', es: 'semana', ex: 'There are seven days in a week.' },
+                { en: 'apple', ar: 'تفاحة', fr: 'pomme', es: 'manzana', ex: 'I eat an apple every day.' },
+                { en: 'milk', ar: 'حليب', fr: 'lait', es: 'leche', ex: 'Drink warm milk.' },
+                { en: 'tea', ar: 'شاي', fr: 'thé', es: 'té', ex: 'Would you like some tea?' },
+                { en: 'small', ar: 'صغير', fr: 'petit', es: 'pequeño', ex: 'A small cat.' },
+                { en: 'big', ar: 'كبير', fr: 'grand', es: 'grande', ex: 'A big city.' },
+                { en: 'easy', ar: 'سهل', fr: 'facile', es: 'fácil', ex: 'English is easy to learn.' },
+                { en: 'fast', ar: 'سريع', fr: 'rapide', es: 'rápido', ex: 'This train is fast.' },
+                { en: 'slow', ar: 'بطيء', fr: 'lent', es: 'lento', ex: 'Please speak slow.' },
+                { en: 'open', ar: 'مفتوح / يفتح', fr: 'ouvert / ouvrir', es: 'abierto / abrir', ex: 'The shop is open now.' },
+                { en: 'close', ar: 'قريب / يغلق', fr: 'fermer / proche', es: 'cerrar / cerca', ex: 'The bank closes at five.' }
+            ],
+            A2: [
+                { en: 'airport', ar: 'مطار', fr: 'aéroport', es: 'aeropuerto', ex: 'We arrived at the airport.' },
+                { en: 'ticket', ar: 'تذكرة', fr: 'billet', es: 'billete', ex: 'Buy a train ticket.' },
+                { en: 'luggage', ar: 'أمتعة', fr: 'bagages', es: 'equipaje', ex: 'Check your luggage twice.' },
+                { en: 'weather', ar: 'طقس', fr: 'météo', es: 'clima', ex: 'The weather is sunny today.' },
+                { en: 'market', ar: 'سوق', fr: 'marché', es: 'mercado', ex: 'We walked to the market.' },
+                { en: 'discount', ar: 'تخفيض', fr: 'remise', es: 'descuento', ex: 'There is a big discount today.' },
+                { en: 'neighbor', ar: 'جار', fr: 'voisin', es: 'vecino', ex: 'My neighbor is very kind.' },
+                { en: 'borrow', ar: 'يستعير', fr: 'emprunter', es: 'pedir prestado', ex: 'Can I borrow your pen?' },
+                { en: 'journey', ar: 'رحلة', fr: 'voyage', es: 'viaje', ex: 'Have a safe journey!' },
+                { en: 'arrive', ar: 'يصل', fr: 'arriver', es: 'llegar', ex: 'The bus arrives at noon.' },
+                { en: 'hotel', ar: 'فندق', fr: 'hôtel', es: 'hotel', ex: 'Save the hotel address.' },
+                { en: 'address', ar: 'عنوان', fr: 'adresse', es: 'dirección', ex: 'What is your address?' },
+                { en: 'kitchen', ar: 'مطبخ', fr: 'cuisine', es: 'cocina', ex: 'The kitchen is clean.' },
+                { en: 'lunch', ar: 'غداء', fr: 'déjeuner', es: 'almuerzo', ex: 'We prepared a healthy lunch.' },
+                { en: 'dinner', ar: 'عشاء', fr: 'dîner', es: 'cena', ex: 'Dinner is ready now.' },
+                { en: 'clothes', ar: 'ملابس', fr: 'vêtements', es: 'ropa', ex: 'Pack warm clothes.' },
+                { en: 'shoes', ar: 'حذاء', fr: 'chaussures', es: 'zapatos', ex: 'These shoes are comfortable.' },
+                { en: 'bag', ar: 'حقيبة', fr: 'sac', es: 'bolso', ex: 'Carry your bag.' },
+                { en: 'price', ar: 'ثمن', fr: 'prix', es: 'precio', ex: 'What is the price?' },
+                { en: 'cheap', ar: 'رخيص', fr: 'bon marché', es: 'barato', ex: 'This shirt is cheap.' },
+                { en: 'expensive', ar: 'غالي', fr: 'cher', es: 'caro', ex: 'That watch is expensive.' },
+                { en: 'train', ar: 'قطار', fr: 'train', es: 'tren', ex: 'Take the morning train.' },
+                { en: 'bridge', ar: 'جسر', fr: 'pont', es: 'puente', ex: 'Cross the old bridge.' },
+                { en: 'station', ar: 'محطة', fr: 'gare / station', es: 'estación', ex: 'Meet me at the station.' },
+                { en: 'schedule', ar: 'جدول زمني', fr: 'horaire', es: 'horario', ex: 'Check the bus schedule.' },
+                { en: 'holiday', ar: 'عطلة', fr: 'vacances', es: 'vacaciones', ex: 'Enjoy your holiday.' },
+                { en: 'sunny', ar: 'مشمس', fr: 'ensoleillé', es: 'soleado', ex: 'It is a sunny day.' },
+                { en: 'rainy', ar: 'ممطر', fr: 'pluvieux', es: 'lluvioso', ex: 'Bring an umbrella on rainy days.' },
+                { en: 'warm', ar: 'دافئ', fr: 'chaud / doux', es: 'cálido', ex: 'Wear a warm jacket.' },
+                { en: 'cold', ar: 'بارد', fr: 'froid', es: 'frío', ex: 'The water is very cold.' },
+                { en: 'quiet', ar: 'هادئ', fr: 'calme', es: 'tranquilo', ex: 'A quiet street.' },
+                { en: 'noisy', ar: 'صاخب', fr: 'bruyant', es: 'ruidoso', ex: 'The market is noisy.' },
+                { en: 'clean', ar: 'نظيف', fr: 'propre', es: 'limpio', ex: 'Keep your room clean.' },
+                { en: 'empty', ar: 'فارغ', fr: 'vide', es: 'vacío', ex: 'The cup is empty.' },
+                { en: 'early', ar: 'باكراً', fr: 'tôt', es: 'temprano', ex: 'Wake up early tomorrow.' },
+                { en: 'late', ar: 'متأخر', fr: 'en retard', es: 'tarde', ex: 'Sorry I am late.' },
+                { en: 'forget', ar: 'ينسى', fr: 'oublier', es: 'olvidar', ex: 'Do not forget your keys.' },
+                { en: 'remember', ar: 'يتذكر', fr: 'se rappeler', es: 'recordar', ex: 'Remember to drink water.' },
+                { en: 'healthy', ar: 'صحي', fr: 'sain', es: 'saludable', ex: 'Eat healthy food.' },
+                { en: 'wonderful', ar: 'رائع', fr: 'merveilleux', es: 'maravilloso', ex: 'It was a wonderful trip.' }
+            ],
+            B1: [
+                { en: 'consistency', ar: 'مواظبة', fr: 'régularité', es: 'constancia', ex: 'Consistency builds fluency.' },
+                { en: 'confident', ar: 'واثق', fr: 'confiant', es: 'seguro', ex: 'Speak with a confident voice.' },
+                { en: 'improve', ar: 'يحسّن', fr: 'améliorer', es: 'mejorar', ex: 'Practice helps you improve.' },
+                { en: 'challenge', ar: 'تحدي', fr: 'défi', es: 'desafío', ex: 'Learning is a fun challenge.' },
+                { en: 'solution', ar: 'حل', fr: 'solution', es: 'solución', ex: 'We found a clear solution.' },
+                { en: 'opportunity', ar: 'فرصة', fr: 'opportunité', es: 'oportunidad', ex: 'Do not miss this opportunity.' },
+                { en: 'habit', ar: 'عادة', fr: 'habitude', es: 'hábito', ex: 'Reading is a great habit.' },
+                { en: 'goal', ar: 'هدف', fr: 'objectif', es: 'meta', ex: 'Set a daily goal.' },
+                { en: 'patience', ar: 'صبر', fr: 'patience', es: 'paciencia', ex: 'Patience is essential.' },
+                { en: 'mistake', ar: 'خطأ', fr: 'erreur', es: 'error', ex: 'Learn from every mistake.' },
+                { en: 'advice', ar: 'نصيحة', fr: 'conseil', es: 'consejo', ex: 'Thank you for your advice.' },
+                { en: 'career', ar: 'مسار مهني', fr: 'carrière', es: 'carrera', ex: 'Grow your career steadily.' },
+                { en: 'skill', ar: 'مهارة', fr: 'compétence', es: 'habilidad', ex: 'Writing is a useful skill.' },
+                { en: 'effort', ar: 'مجهود', fr: 'effort', es: 'esfuerzo', ex: 'Small efforts matter.' },
+                { en: 'progress', ar: 'تقدم', fr: 'progrès', es: 'progreso', ex: 'Track your daily progress.' },
+                { en: 'environment', ar: 'بيئة', fr: 'environnement', es: 'medio ambiente', ex: 'Protect the environment.' },
+                { en: 'reason', ar: 'سبب', fr: 'raison', es: 'razón', ex: 'Explain your reason clearly.' },
+                { en: 'result', ar: 'نتيجة', fr: 'résultat', es: 'resultado', ex: 'We got a great result.' },
+                { en: 'experience', ar: 'تجربة', fr: 'expérience', es: 'experiencia', ex: 'It was a rich experience.' },
+                { en: 'decision', ar: 'قرار', fr: 'décision', es: 'decisión', ex: 'Make a smart decision.' },
+                { en: 'manage', ar: 'يدير', fr: 'gérer', es: 'gestionar', ex: 'Manage your time wisely.' },
+                { en: 'prepare', ar: 'يحضر', fr: 'préparer', es: 'preparar', ex: 'Prepare for the test.' },
+                { en: 'explain', ar: 'يشرح', fr: 'expliquer', es: 'explicar', ex: 'Can you explain this rule?' },
+                { en: 'compare', ar: 'يقارن', fr: 'comparer', es: 'comparar', ex: 'Compare the two options.' },
+                { en: 'develop', ar: 'يطور', fr: 'développer', es: 'desarrollar', ex: 'Develop your speaking skills.' },
+                { en: 'support', ar: 'دعم', fr: 'soutien', es: 'apoyo', ex: 'Thanks for your support.' },
+                { en: 'trust', ar: 'ثقة', fr: 'confiance', es: 'confianza', ex: 'Build mutual trust.' },
+                { en: 'respect', ar: 'احترام', fr: 'respect', es: 'respeto', ex: 'Respect everyone around you.' },
+                { en: 'community', ar: 'مجتمع', fr: 'communauté', es: 'comunidad', ex: 'Help your local community.' },
+                { en: 'culture', ar: 'ثقافة', fr: 'culture', es: 'cultura', ex: 'Learn about a new culture.' },
+                { en: 'useful', ar: 'مفيد', fr: 'utile', es: 'útil', ex: 'This app is very useful.' },
+                { en: 'clear', ar: 'واضح', fr: 'clair', es: 'claro', ex: 'Give a clear answer.' },
+                { en: 'simple', ar: 'بسيط', fr: 'simple', es: 'simple', ex: 'Keep the sentence simple.' },
+                { en: 'common', ar: 'شائع', fr: 'courant', es: 'común', ex: 'A common mistake.' },
+                { en: 'future', ar: 'مستقبل', fr: 'futur', es: 'futuro', ex: 'Plan for your future.' },
+                { en: 'amount', ar: 'كمية', fr: 'quantité', es: 'cantidad', ex: 'A small amount of sugar.' },
+                { en: 'difference', ar: 'فرق', fr: 'différence', es: 'diferencia', ex: 'Notice the difference.' },
+                { en: 'opinion', ar: 'رأي', fr: 'opinion', es: 'opinión', ex: 'Share your opinion.' },
+                { en: 'success', ar: 'نجاح', fr: 'succès', es: 'éxito', ex: 'Hard work brings success.' },
+                { en: 'achieve', ar: 'يحقق', fr: 'atteindre', es: 'lograr', ex: 'You can achieve your goals.' }
+            ],
+            B2: [
+                { en: 'efficient', ar: 'فعّال', fr: 'efficace', es: 'eficiente', ex: 'We need an efficient workflow.' },
+                { en: 'deadline', ar: 'موعد نهائي', fr: 'échéance', es: 'fecha límite', ex: 'Meet the deadline on Friday.' },
+                { en: 'feedback', ar: 'تغذية راجعة', fr: 'retour', es: 'retroalimentación', ex: 'Thank you for your feedback.' },
+                { en: 'reliable', ar: 'موثوق', fr: 'fiable', es: 'confiable', ex: 'She is a reliable colleague.' },
+                { en: 'perspective', ar: 'منظور', fr: 'perspective', es: 'perspectiva', ex: 'See it from another perspective.' },
+                { en: 'compromise', ar: 'تسوية', fr: 'compromis', es: 'compromiso', ex: 'We reached a fair compromise.' },
+                { en: 'priority', ar: 'أولوية', fr: 'priorité', es: 'prioridad', ex: 'Health is my top priority.' },
+                { en: 'impact', ar: 'تأثير', fr: 'impact', es: 'impacto', ex: 'It had a positive impact.' },
+                { en: 'workflow', ar: 'سير العمل', fr: 'flux de travail', es: 'flujo de trabajo', ex: 'Improve the team workflow.' },
+                { en: 'strategy', ar: 'استراتيجية', fr: 'stratégie', es: 'estrategia', ex: 'Discuss our long-term strategy.' },
+                { en: 'budget', ar: 'ميزانية', fr: 'budget', es: 'presupuesto', ex: 'Stay within the budget.' },
+                { en: 'delay', ar: 'تأخير', fr: 'retard', es: 'retraso', ex: 'Avoid any unnecessary delay.' },
+                { en: 'accuracy', ar: 'دقة', fr: 'précision', es: 'precisión', ex: 'Check the report for accuracy.' },
+                { en: 'balance', ar: 'توازن', fr: 'équilibre', es: 'equilibrio', ex: 'Keep a healthy balance.' },
+                { en: 'constructive', ar: 'بنّاء', fr: 'constructif', es: 'constructivo', ex: 'Give constructive feedback.' },
+                { en: 'complex', ar: 'معقد', fr: 'complexe', es: 'complejo', ex: 'It is a complex problem.' },
+                { en: 'creative', ar: 'مبدع', fr: 'créatif', es: 'creativo', ex: 'Think of a creative idea.' },
+                { en: 'manageable', ar: 'قابل للإدارة', fr: 'gérable', es: 'manejable', ex: 'Break tasks into manageable steps.' },
+                { en: 'negotiate', ar: 'يتفاوض', fr: 'négocier', es: 'negociar', ex: 'We will negotiate the terms.' },
+                { en: 'colleague', ar: 'زميل عمل', fr: 'collègue', es: 'colega', ex: 'Help your new colleague.' },
+                { en: 'leadership', ar: 'قيادة', fr: 'leadership', es: 'liderazgo', ex: 'Strong leadership inspires teams.' },
+                { en: 'investment', ar: 'استثمار', fr: 'investissement', es: 'inversión', ex: 'Learning is a great investment.' },
+                { en: 'flexible', ar: 'مرن', fr: 'flexible', es: 'flexible', ex: 'We offer a flexible schedule.' },
+                { en: 'sustainable', ar: 'مستدام', fr: 'durable', es: 'sostenible', ex: 'Choose a sustainable plan.' },
+                { en: 'evaluate', ar: 'يقيّم', fr: 'évaluer', es: 'evaluar', ex: 'Evaluate the final results.' },
+                { en: 'relevant', ar: 'ذو صلة', fr: 'pertinent', es: 'relevante', ex: 'Share only relevant details.' },
+                { en: 'clarify', ar: 'يوضح', fr: 'clarifier', es: 'aclarar', ex: 'Please clarify your point.' },
+                { en: 'conflict', ar: 'خلاف', fr: 'conflit', es: 'conflicto', ex: 'Resolve the conflict calmly.' },
+                { en: 'responsibility', ar: 'مسؤولية', fr: 'responsabilité', es: 'responsabilidad', ex: 'Take full responsibility.' },
+                { en: 'transparency', ar: 'شفافية', fr: 'transparence', es: 'transparencia', ex: 'Transparency builds trust.' },
+                { en: 'resource', ar: 'مورد', fr: 'ressource', es: 'recurso', ex: 'Time is our best resource.' },
+                { en: 'initiative', ar: 'مبادرة', fr: 'initiative', es: 'iniciativa', ex: 'She took the initiative.' },
+                { en: 'objective', ar: 'موضوعي', fr: 'objectif', es: 'objetivo', ex: 'Stay objective when reviewing.' },
+                { en: 'productivity', ar: 'إنتاجية', fr: 'productivité', es: 'productividad', ex: 'Boost your daily productivity.' },
+                { en: 'collaboration', ar: 'تعاون', fr: 'collaboration', es: 'colaboración', ex: 'Collaboration leads to success.' },
+                { en: 'significant', ar: 'مهم / بارز', fr: 'significatif', es: 'significativo', ex: 'A significant improvement.' },
+                { en: 'approach', ar: 'منهج', fr: 'approche', es: 'enfoque', ex: 'Try a different approach.' },
+                { en: 'commitment', ar: 'التزام', fr: 'engagement', es: 'compromiso', ex: 'Success requires commitment.' },
+                { en: 'long-term', ar: 'طويل الأمد', fr: 'à long terme', es: 'a largo plazo', ex: 'Focus on long-term growth.' },
+                { en: 'remarkably', ar: 'بشكل ملحوظ', fr: 'remarquablement', es: 'notablemente', ex: 'He improved remarkably.' }
+            ],
+            C1: [
+                { en: 'resilient', ar: 'مرن وصامد', fr: 'résilient', es: 'resiliente', ex: 'Build a resilient team.' },
+                { en: 'scrutinize', ar: 'يفحص بدقة', fr: 'examiner', es: 'escrutar', ex: 'We must scrutinize every detail.' },
+                { en: 'pragmatic', ar: 'عملي وواقعي', fr: 'pragmatique', es: 'pragmático', ex: 'Adopt a pragmatic approach.' },
+                { en: 'ambiguous', ar: 'غامض', fr: 'ambigu', es: 'ambiguo', ex: 'Avoid ambiguous statements.' },
+                { en: 'consensus', ar: 'إجماع', fr: 'consensus', es: 'consenso', ex: 'They reached a broad consensus.' },
+                { en: 'mitigate', ar: 'يخفف من', fr: 'atténuer', es: 'mitigar', ex: 'Mitigate operational risks.' },
+                { en: 'coherent', ar: 'متماسك', fr: 'cohérent', es: 'coherente', ex: 'Present a coherent strategy.' },
+                { en: 'eloquent', ar: 'فصيح', fr: 'éloquent', es: 'elocuente', ex: 'Her speech was remarkably eloquent.' },
+                { en: 'nuance', ar: 'فرق دقيق', fr: 'nuance', es: 'matiz', ex: 'Respect every subtle nuance.' },
+                { en: 'obsolete', ar: 'قديم / متجاوز', fr: 'obsolète', es: 'obsoleto', ex: 'Replace obsolete tools.' },
+                { en: 'inevitable', ar: 'حتمي', fr: 'inévitable', es: 'inevitable', ex: 'Change is often inevitable.' },
+                { en: 'foster', ar: 'يعزز / ينمّي', fr: 'favoriser', es: 'fomentar', ex: 'Foster innovation at work.' },
+                { en: 'stakeholder', ar: 'طرف معني', fr: 'partie prenante', es: 'parte interesada', ex: 'Consult all key stakeholders.' },
+                { en: 'constraint', ar: 'قيد', fr: 'contrainte', es: 'restricción', ex: 'Work within time constraints.' },
+                { en: 'integrity', ar: 'نزاهة', fr: 'intégrité', es: 'integridad', ex: 'Act with integrity always.' },
+                { en: 'unanimous', ar: 'بالإجماع', fr: 'unanime', es: 'unánime', ex: 'A unanimous decision.' },
+                { en: 'refine', ar: 'يصقل / يحسّن', fr: 'affiner', es: 'refinar', ex: 'Refine your core message.' },
+                { en: 'cultivate', ar: 'يبني / يرعى', fr: 'cultiver', es: 'cultivar', ex: 'Cultivate lasting trust.' },
+                { en: 'precision', ar: 'إتقان ودقة', fr: 'précision', es: 'precisión', ex: 'Eloquence lies in precision.' },
+                { en: 'jargon', ar: 'مصطلحات معقدة', fr: 'jargon', es: 'jerga', ex: 'Avoid unnecessary jargon.' },
+                { en: 'fluctuate', ar: 'يتذبذب', fr: 'fluctuer', es: 'fluctuar', ex: 'Market prices fluctuate.' },
+                { en: 'deteriorate', ar: 'يتدهور', fr: 'se détériorer', es: 'deteriorarse', ex: 'Do not let quality deteriorate.' },
+                { en: 'strategic', ar: 'استراتيجي', fr: 'stratégique', es: 'estratégico', ex: 'Make strategic decisions.' },
+                { en: 'innovation', ar: 'ابتكار', fr: 'innovation', es: 'innovación', ex: 'Drive continuous innovation.' },
+                { en: 'comprehensive', ar: 'شامل', fr: 'exhaustif', es: 'exhaustivo', ex: 'A comprehensive review.' },
+                { en: 'benchmark', ar: 'معيار قياس', fr: 'référence', es: 'referencia', ex: 'Set a clear benchmark.' },
+                { en: 'paradigm', ar: 'نموذج فكري', fr: 'paradigme', es: 'paradigma', ex: 'A new learning paradigm.' },
+                { en: 'articulate', ar: 'يعبر بوضوح', fr: 'articuler', es: 'articular', ex: 'Articulate your ideas well.' },
+                { en: 'substantiate', ar: 'يثبت بالدليل', fr: 'étayer', es: 'sustentar', ex: 'Substantiate your claim.' },
+                { en: 'feasible', ar: 'ممكن عملياً', fr: 'réalisable', es: 'factible', ex: 'Is this timeline feasible?' },
+                { en: 'discrepancy', ar: 'تباين / تناقض', fr: 'divergence', es: 'discrepancia', ex: 'Explain the discrepancy.' },
+                { en: 'plausible', ar: 'معقول', fr: 'plausible', es: 'plausible', ex: 'That sounds plausible.' },
+                { en: 'compelling', ar: 'مقنع جداً', fr: 'convaincant', es: 'convincente', ex: 'A compelling argument.' },
+                { en: 'allocate', ar: 'يخصص', fr: 'allouer', es: 'asignar', ex: 'Allocate resources wisely.' },
+                { en: 'synthesis', ar: 'توليف / خلاصة', fr: 'synthèse', es: 'síntesis', ex: 'Provide a clear synthesis.' },
+                { en: 'autonomy', ar: 'استقلالية', fr: 'autonomie', es: 'autonomía', ex: 'Encourage learner autonomy.' },
+                { en: 'rigorous', ar: 'صارم ودقيق', fr: 'rigoureux', es: 'riguroso', ex: 'A rigorous evaluation.' },
+                { en: 'implication', ar: 'أثر ضمني', fr: 'implication', es: 'implicación', ex: 'Consider every implication.' },
+                { en: 'versatile', ar: 'متعدد الاستخدامات', fr: 'polyvalent', es: 'versátil', ex: 'A versatile skill set.' },
+                { en: 'proficiency', ar: 'إتقان / كفاءة', fr: 'maîtrise', es: 'dominio', ex: 'Achieve C1 proficiency.' }
+            ]
+        };
+
+        // === READING TEXTS (2-3 TEXTS PER LEVEL, 4 QUESTIONS EACH) ===
+        const READING_DATA = {
+            A1: [
+                {
+                    title: 'My Daily Routine',
+                    text: 'My name is Sara. I wake up at seven o’clock every morning. I drink a glass of water and eat fresh bread for breakfast. Then I go to school with my best friend. At school, I read books and learn English. In the afternoon, I return home and spend time with my happy family. At night, I am tired, so I sleep early.',
+                    questions: [
+                        { text: 'What time does Sara wake up?', opts: ['Six o’clock', 'Seven o’clock', 'Eight o’clock'], ans: 1 },
+                        { text: 'What does Sara drink every morning?', opts: ['Coffee', 'Water', 'Juice'], ans: 1 },
+                        { text: 'Who does she go to school with?', opts: ['Her best friend', 'Her neighbor', 'Her doctor'], ans: 0 },
+                        { text: 'Why does Sara sleep early?', opts: ['She is happy', 'She is tired', 'She is hungry'], ans: 1 }
+                    ]
+                },
+                {
+                    title: 'My Small House',
+                    text: 'I live in a small house in a quiet city. My house has two bedrooms, a clean kitchen, and a sunny living room. There is a big table and four chairs in the kitchen. Every evening, my family sits together and drinks warm tea. I love my house because it is comfortable and calm.',
+                    questions: [
+                        { text: 'Where is the house located?', opts: ['In a noisy street', 'In a quiet city', 'Near the airport'], ans: 1 },
+                        { text: 'How many bedrooms does the house have?', opts: ['One', 'Two', 'Four'], ans: 1 },
+                        { text: 'What is in the kitchen?', opts: ['A big table and four chairs', 'A TV and a bed', 'A car'], ans: 0 },
+                        { text: 'What does the family drink in the evening?', opts: ['Cold milk', 'Warm tea', 'Orange juice'], ans: 1 }
+                    ]
+                },
+                {
+                    title: 'A Day at the Park',
+                    text: 'On Sunday morning, my friend and I go to the big park near our school. The sky is blue and the weather is nice. We sit under a green tree and eat fresh apples. Then we walk slowly and talk about our favorite books. The park is quiet and clean, so we feel very happy.',
+                    questions: [
+                        { text: 'When do they go to the park?', opts: ['Monday night', 'Sunday morning', 'Friday afternoon'], ans: 1 },
+                        { text: 'Where is the park?', opts: ['Near their school', 'Inside a house', 'At the airport'], ans: 0 },
+                        { text: 'What do they eat under the tree?', opts: ['Bread', 'Fresh apples', 'Rice'], ans: 1 },
+                        { text: 'How do they feel at the park?', opts: ['Tired', 'Very happy', 'Sad'], ans: 1 }
+                    ]
+                }
+            ],
+            A2: [
+                {
+                    title: 'A Trip to the Market',
+                    text: 'Last Saturday, the weather was sunny and warm. I walked to the local market with my neighbor to buy fresh fruit and vegetables. There was a big discount on oranges and apples. After shopping, we carried our bags home and prepared a healthy lunch together. It was a simple but wonderful journey.',
+                    questions: [
+                        { text: 'How was the weather last Saturday?', opts: ['Rainy', 'Sunny and warm', 'Cold'], ans: 1 },
+                        { text: 'Who went to the market with the speaker?', opts: ['A teacher', 'A neighbor', 'A cousin'], ans: 1 },
+                        { text: 'What was on discount?', opts: ['Bread and milk', 'Oranges and apples', 'Clothes'], ans: 1 },
+                        { text: 'What did they prepare at home?', opts: ['Dinner', 'A healthy lunch', 'Breakfast'], ans: 1 }
+                    ]
+                },
+                {
+                    title: 'At the Airport',
+                    text: 'Tomorrow morning, Karim will travel to Spain for a holiday. He packed his warm clothes and checked his luggage twice. His bus leaves at six o’clock, so he must wake up early. He already bought his train ticket and saved the hotel address on his phone. He is very excited about his journey.',
+                    questions: [
+                        { text: 'Where is Karim traveling?', opts: ['France', 'Spain', 'Italy'], ans: 1 },
+                        { text: 'What time does his bus leave?', opts: ['Six o’clock', 'Eight o’clock', 'Noon'], ans: 0 },
+                        { text: 'Where did he save the hotel address?', opts: ['In a book', 'On his phone', 'On a ticket'], ans: 1 },
+                        { text: 'How does Karim feel about his journey?', opts: ['Tired', 'Angry', 'Very excited'], ans: 2 }
+                    ]
+                },
+                {
+                    title: 'A Rainy Evening',
+                    text: 'Yesterday evening, it started to rain while I was walking home from the train station. I did not have an umbrella, so I entered a small café near the bridge. I ordered a warm cup of tea and read a short book until the rain stopped. When I arrived home, my mother had already prepared a delicious dinner.',
+                    questions: [
+                        { text: 'Where was the speaker walking from?', opts: ['The market', 'The train station', 'The airport'], ans: 1 },
+                        { text: 'Where did the speaker wait for the rain to stop?', opts: ['In a small café', 'At the bus stop', 'In a hotel'], ans: 0 },
+                        { text: 'What did the speaker order?', opts: ['Cold water', 'A warm cup of tea', 'Juice'], ans: 1 },
+                        { text: 'What was ready at home?', opts: ['Breakfast', 'Lunch', 'A delicious dinner'], ans: 2 }
+                    ]
+                }
+            ],
+            B1: [
+                {
+                    title: 'The Power of Consistency',
+                    text: 'Learning a new language is an exciting challenge. Many students try to study for five hours in one day and then stop for a week. However, the best solution is consistency. Studying for just fifteen minutes every day helps you improve faster and feel more confident when you speak.',
+                    questions: [
+                        { text: 'What do many students wrongly do?', opts: ['Study 15 minutes daily', 'Study 5 hours once then stop', 'Speak every day'], ans: 1 },
+                        { text: 'What is the best solution for learning a language?', opts: ['Consistency', 'Studying once a month', 'Ignoring vocabulary'], ans: 0 },
+                        { text: 'How many minutes a day are recommended?', opts: ['Five minutes', 'Fifteen minutes', 'Three hours'], ans: 1 },
+                        { text: 'What is the result of daily practice?', opts: ['More confidence', 'More stress', 'Slower progress'], ans: 0 }
+                    ]
+                },
+                {
+                    title: 'Building Good Habits',
+                    text: 'Every big goal starts with a small daily habit. Whether you want to improve your career, protect the environment, or learn a skill, patience is essential. Instead of worrying about mistakes, treat each mistake as a useful lesson. Over time, small efforts create a remarkable difference in your life.',
+                    questions: [
+                        { text: 'What does every big goal start with?', opts: ['Luck', 'A small daily habit', 'A lot of money'], ans: 1 },
+                        { text: 'What is essential when learning a skill?', opts: ['Patience', 'Speed only', 'Avoiding effort'], ans: 0 },
+                        { text: 'How should you treat a mistake?', opts: ['As a failure', 'As a useful lesson', 'As a secret'], ans: 1 },
+                        { text: 'What do small efforts create over time?', opts: ['More problems', 'A remarkable difference', 'Confusion'], ans: 1 }
+                    ]
+                },
+                {
+                    title: 'Learning Outside the Classroom',
+                    text: 'Many learners believe that studying inside a classroom is the only way to improve a language. In reality, using English in daily life makes a huge difference. Listening to short stories, reading simple articles, and speaking with confidence help you turn passive knowledge into a real skill. If you stay patient and keep practicing, you will see clear progress.',
+                    questions: [
+                        { text: 'What makes a huge difference according to the text?', opts: ['Using English in daily life', 'Studying only once a year', 'Avoiding speaking'], ans: 0 },
+                        { text: 'Which activity helps turn knowledge into a skill?', opts: ['Listening to short stories', 'Ignoring vocabulary', 'Sleeping all day'], ans: 0 },
+                        { text: 'How should you speak when practicing?', opts: ['Quietly', 'With confidence', 'Rarely'], ans: 1 },
+                        { text: 'What will you see if you stay patient?', opts: ['Clear progress', 'More mistakes', 'No change'], ans: 0 }
+                    ]
+                }
+            ],
+            B2: [
+                {
+                    title: 'Effective Teamwork',
+                    text: 'Modern projects require an efficient workflow and clear communication. When teams share constructive feedback and respect deadlines, they deliver reliable results. Seeing a problem from another perspective often leads to a fair compromise and a positive long-term impact.',
+                    questions: [
+                        { text: 'What do modern projects require?', opts: ['An efficient workflow', 'Working in silence', 'No deadlines'], ans: 0 },
+                        { text: 'What helps teams deliver reliable results?', opts: ['Constructive feedback & deadlines', 'Working alone only', 'Ignoring perspectives'], ans: 0 },
+                        { text: 'What does seeing another perspective lead to?', opts: ['Delays', 'A fair compromise', 'Confusion'], ans: 1 },
+                        { text: 'What kind of impact does teamwork create?', opts: ['Negative', 'Short-term', 'Positive long-term'], ans: 2 }
+                    ]
+                },
+                {
+                    title: 'Work-Life Balance',
+                    text: 'In a complex and fast-paced world, maintaining a healthy balance between work and personal life has become a top priority. Professionals who manage their budget, time, and energy wisely tend to be more creative and resilient. Taking regular breaks is not a delay; it is an investment in long-term accuracy and focus.',
+                    questions: [
+                        { text: 'What has become a top priority today?', opts: ['Working all night', 'Work-life balance', 'Avoiding breaks'], ans: 1 },
+                        { text: 'How do wise professionals become more resilient?', opts: ['By managing time & energy', 'By ignoring rest', 'By delaying tasks'], ans: 0 },
+                        { text: 'How does the text describe regular breaks?', opts: ['A waste of time', 'A delay', 'An investment in focus'], ans: 2 },
+                        { text: 'What quality is improved by taking breaks?', opts: ['Accuracy and focus', 'Stress', 'Confusion'], ans: 0 }
+                    ]
+                },
+                {
+                    title: 'Adapting to Remote Work',
+                    text: 'Remote work has offered professionals a flexible schedule and greater autonomy. However, maintaining high productivity requires clear communication, strong self-discipline, and a reliable workflow. Teams that evaluate their results objectively and encourage open collaboration often achieve better long-term outcomes than those relying on constant supervision.',
+                    questions: [
+                        { text: 'What advantage does remote work offer?', opts: ['No deadlines', 'A flexible schedule', 'Less communication'], ans: 1 },
+                        { text: 'What does maintaining high productivity require?', opts: ['Clear communication & self-discipline', 'Constant delays', 'Ignoring goals'], ans: 0 },
+                        { text: 'How should teams evaluate their results?', opts: ['Emotionally', 'Objectively', 'Rarely'], ans: 1 },
+                        { text: 'What is better than constant supervision?', opts: ['Working in silence', 'Open collaboration', 'Longer meetings'], ans: 1 }
+                    ]
+                }
+            ],
+            C1: [
+                {
+                    title: 'Strategic Resilience',
+                    text: 'Organizations that foster innovation and remain resilient tend to thrive in uncertain markets. Leaders must scrutinize every detail, avoid ambiguous goals, and adopt a pragmatic approach to mitigate operational risks. Building a coherent strategy requires broad consensus among stakeholders.',
+                    questions: [
+                        { text: 'Which organizations thrive in uncertain markets?', opts: ['Those that remain resilient', 'Those with ambiguous goals', 'Those that ignore risks'], ans: 0 },
+                        { text: 'What do leaders adopt to mitigate risks?', opts: ['A pragmatic approach', 'Ambiguous goals', 'Random guesses'], ans: 0 },
+                        { text: 'What should leaders avoid?', opts: ['Innovation', 'Ambiguous goals', 'Consensus'], ans: 1 },
+                        { text: 'What does a coherent strategy require?', opts: ['Broad consensus', 'Secrecy', 'Hasty decisions'], ans: 0 }
+                    ]
+                },
+                {
+                    title: 'The Art of Clear Communication',
+                    text: 'Eloquence is rarely about using obsolete or overly complicated words; rather, it lies in precision and nuance. Had more executives prioritized clarity over jargon, fewer strategic misunderstandings would have occurred. Scrutinizing feedback objectively enables teams to refine their message and cultivate lasting trust.',
+                    questions: [
+                        { text: 'What does eloquence truly lie in?', opts: ['Complicated jargon', 'Precision and nuance', 'Obsolete words'], ans: 1 },
+                        { text: 'What could executives have prevented with clarity?', opts: ['Trust', 'Strategic misunderstandings', 'Innovation'], ans: 1 },
+                        { text: 'How should feedback be examined?', opts: ['Objectively', 'Emotionally', 'Rarely'], ans: 0 },
+                        { text: 'What does refining the message cultivate?', opts: ['Lasting trust', 'Ambiguity', 'Delay'], ans: 0 }
+                    ]
+                },
+                {
+                    title: 'Decision-Making Under Uncertainty',
+                    text: 'When market conditions fluctuate unpredictably, rigorous analysis must be balanced with pragmatic judgment. Had organizations waited for complete certainty before allocating resources, many viable innovations would have stalled. Instead, resilient leaders substantiate their hypotheses with reliable benchmarks while remaining versatile enough to adapt when new discrepancies emerge.',
+                    questions: [
+                        { text: 'What must be balanced with rigorous analysis?', opts: ['Pragmatic judgment', 'Ambiguous guesses', 'Obsolete rules'], ans: 0 },
+                        { text: 'What would happen if organizations waited for complete certainty?', opts: ['Viable innovations would stall', 'Costs would vanish', 'Consensus would drop'], ans: 0 },
+                        { text: 'How do resilient leaders substantiate hypotheses?', opts: ['With jargon', 'With reliable benchmarks', 'With silence'], ans: 1 },
+                        { text: 'Why must leaders remain versatile?', opts: ['To adapt to new discrepancies', 'To avoid decisions', 'To delay progress'], ans: 0 }
+                    ]
+                }
+            ]
+        };
+
+        // === 40 IRREGULAR VERBS (SÉPARÉS PAR NIVEAU SANS RÉPÉTITION) ===
+        const IRREGULAR_VERBS_BY_LEVEL = {
+            A1: [
+                { v1: 'be', v2: 'was / were', v3: 'been', fr: 'être', ar: 'يكون', es: 'ser / estar' },
+                { v1: 'have', v2: 'had', v3: 'had', fr: 'avoir', ar: 'يملك', es: 'tener' },
+                { v1: 'do', v2: 'did', v3: 'done', fr: 'faire', ar: 'يفعل', es: 'hacer' },
+                { v1: 'go', v2: 'went', v3: 'gone', fr: 'aller', ar: 'يذهب', es: 'ir' },
+                { v1: 'make', v2: 'made', v3: 'made', fr: 'fabriquer', ar: 'يصنع', es: 'hacer / crear' },
+                { v1: 'take', v2: 'took', v3: 'taken', fr: 'prendre', ar: 'يأخذ', es: 'tomar' },
+                { v1: 'come', v2: 'came', v3: 'come', fr: 'venir', ar: 'يأتي', es: 'venir' },
+                { v1: 'see', v2: 'saw', v3: 'seen', fr: 'voir', ar: 'يرى', es: 'ver' }
+            ],
+            A2: [
+                { v1: 'know', v2: 'knew', v3: 'known', fr: 'savoir', ar: 'يعرف', es: 'saber' },
+                { v1: 'get', v2: 'got', v3: 'got / gotten', fr: 'obtenir', ar: 'يحصل على', es: 'obtener' },
+                { v1: 'give', v2: 'gave', v3: 'given', fr: 'donner', ar: 'يعطي', es: 'dar' },
+                { v1: 'find', v2: 'found', v3: 'found', fr: 'trouver', ar: 'يجد', es: 'encontrar' },
+                { v1: 'think', v2: 'thought', v3: 'thought', fr: 'penser', ar: 'يفكر', es: 'pensar' },
+                { v1: 'tell', v2: 'told', v3: 'told', fr: 'raconter', ar: 'يخبر', es: 'decir' },
+                { v1: 'buy', v2: 'bought', v3: 'bought', fr: 'acheter', ar: 'يشتري', es: 'comprar' },
+                { v1: 'eat', v2: 'ate', v3: 'eaten', fr: 'manger', ar: 'يأكل', es: 'comer' }
+            ],
+            B1: [
+                { v1: 'become', v2: 'became', v3: 'become', fr: 'devenir', ar: 'يصبح', es: 'convertirse' },
+                { v1: 'leave', v2: 'left', v3: 'left', fr: 'partir / laisser', ar: 'يغادر', es: 'salir / dejar' },
+                { v1: 'feel', v2: 'felt', v3: 'felt', fr: 'ressentir', ar: 'يشعر', es: 'sentir' },
+                { v1: 'bring', v2: 'brought', v3: 'brought', fr: 'apporter', ar: 'يجلب', es: 'traer' },
+                { v1: 'begin', v2: 'began', v3: 'begun', fr: 'commencer', ar: 'يبدأ', es: 'empezar' },
+                { v1: 'keep', v2: 'kept', v3: 'kept', fr: 'garder', ar: 'يحتفظ بـ', es: 'mantener' },
+                { v1: 'write', v2: 'wrote', v3: 'written', fr: 'écrire', ar: 'يكتب', es: 'escribir' },
+                { v1: 'speak', v2: 'spoke', v3: 'spoken', fr: 'parler', ar: 'يتكلم', es: 'hablar' }
+            ],
+            B2: [
+                { v1: 'read', v2: 'read', v3: 'read', fr: 'lire', ar: 'يقرأ', es: 'leer' },
+                { v1: 'meet', v2: 'met', v3: 'met', fr: 'rencontrer', ar: 'يقابل', es: 'conocer' },
+                { v1: 'pay', v2: 'paid', v3: 'paid', fr: 'payer', ar: 'يدفع', es: 'pagar' },
+                { v1: 'hear', v2: 'heard', v3: 'heard', fr: 'entendre', ar: 'يسمع', es: 'oír' },
+                { v1: 'run', v2: 'ran', v3: 'run', fr: 'courir', ar: 'يجري', es: 'correr' },
+                { v1: 'drink', v2: 'drank', v3: 'drunk', fr: 'boire', ar: 'يشرب', es: 'beber' },
+                { v1: 'sleep', v2: 'slept', v3: 'slept', fr: 'dormir', ar: 'ينام', es: 'dormir' },
+                { v1: 'understand', v2: 'understood', v3: 'understood', fr: 'comprendre', ar: 'يفهم', es: 'entender' }
+            ],
+            C1: [
+                { v1: 'forget', v2: 'forgot', v3: 'forgotten', fr: 'oublier', ar: 'ينسى', es: 'olvidar' },
+                { v1: 'choose', v2: 'chose', v3: 'chosen', fr: 'choisir', ar: 'يختار', es: 'elegir' },
+                { v1: 'break', v2: 'broke', v3: 'broken', fr: 'casser', ar: 'يكسر', es: 'romper' },
+                { v1: 'spend', v2: 'spent', v3: 'spent', fr: 'dépenser / passer', ar: 'ينفق / يقضي', es: 'gastar / pasar' },
+                { v1: 'build', v2: 'built', v3: 'built', fr: 'construire', ar: 'يبني', es: 'construir' },
+                { v1: 'send', v2: 'sent', v3: 'sent', fr: 'envoyer', ar: 'يرسل', es: 'enviar' },
+                { v1: 'win', v2: 'won', v3: 'won', fr: 'gagner', ar: 'يفوز', es: 'ganar' },
+                { v1: 'lose', v2: 'lost', v3: 'lost', fr: 'perdre', ar: 'يخسر', es: 'perder' }
+            ]
+        };
+
+        // === GRAMMAR DATA (EXPANDED LESSONS & EXERCISES) ===
+        const GRAMMAR_DATA = {
+            A1: {
+                title: 'Verb to Be (am/is/are) • Verb to Have (have/has) • Present Simple',
+                ar: '1) فعل الكينونة (to be): نستعمله لوصف النفس أو الأشخاص أو الحالة. نستعمل am مع (I)، و is مع (he / she / it)، و are مع (you / we / they). للنفي نضيف not (مثلاً: I am not / She is not / They are not)، وللسؤال نعكس الترتيب (مثلاً: Are you ready? / Is he a doctor?).\n\n2) فعل الملكية (to have): نستعمل have مع (I / you / we / they) و has مع (he / she / it) للتعبير عن الملكية أو العائلة (مثلاً: I have a book / She has a car).\n\n3) المضارع البسيط (Present Simple): نستعمله للروتين اليومي والعادات، ونضيف (s) أو (es) للفعل فقط مع (he / she / it) مثل: He goes / She drinks.',
+                fr: '1) Verbe être (to be) : on utilise am avec (I), is avec (he / she / it), et are avec (you / we / they). Pour la négation on ajoute not, et pour la question on inverse le sujet et le verbe.\n\n2) Verbe avoir (to have) : on utilise have avec (I / you / we / they) et has avec (he / she / it) pour exprimer la possession.\n\n3) Présent simple : sert pour les routines quotidiennes. On ajoute -s/-es au verbe uniquement avec (he / she / it).',
+                es: '1) Verbo ser/estar (to be): usamos am con (I), is con (he / she / it), y are con (you / we / they). Para negar añadimos not, y para preguntar invertimos el orden.\n\n2) Verbo tener (to have): usamos have con (I / you / we / they) y has con (he / she / it).\n\n3) Presente simple: para rutinas diarias. Añadimos -s/-es solo con (he / she / it).',
+                examples: [
+                    'I am a student. / I am not tired. / Are you happy?',
+                    'She is a doctor. / He is my friend.',
+                    'I have two books. / She has a new phone.',
+                    'They go to school every day. / He drinks water every morning.'
+                ],
+                mcq: [
+                    { q: 'I ___ a student.', opts: ['am', 'is', 'are'], ans: 'am' },
+                    { q: 'She ___ a new phone.', opts: ['have', 'has', 'is'], ans: 'has' },
+                    { q: 'They ___ two brothers.', opts: ['have', 'has', 'am'], ans: 'have' },
+                    { q: 'He ___ to school by bus.', opts: ['go', 'goes', 'is go'], ans: 'goes' },
+                    { q: '___ you ready for class?', opts: ['Am', 'Is', 'Are'], ans: 'Are' },
+                    { q: 'She ___ coffee every morning.', opts: ['drink', 'drinks', 'drinking'], ans: 'drinks' }
+                ],
+                mistakes: [
+                    { bad: 'She are a teacher.', good: 'She is a teacher.' },
+                    { bad: 'He have a blue car.', good: 'He has a blue car.' },
+                    { bad: 'I has two books.', good: 'I have two books.' },
+                    { bad: 'He go to work early.', good: 'He goes to work early.' },
+                    { bad: 'We am ready now.', good: 'We are ready now.' },
+                    { bad: 'My friend like tea.', good: 'My friend likes tea.' }
+                ]
+            },
+            A2: {
+                title: 'Past Simple (Regular & Irregular) • Future (Will & Going to)',
+                ar: '1) الماضي البسيط (Past Simple): نستعمله لأفعال وقعت وانتهت في الماضي (مع كلمات مثل: yesterday, last week, ago). الأفعال العادية نضيف لها -ed (مثل: walked, arrived)، والأفعال الشاذة تتغير (مثل: go → went, buy → bought). في النفي والسؤال نستعمل did مع الفعل الأصلي (بدون -ed).\n\n2) المستقبل (Future): نستعمل (will + الفعل الأصلي) للقرارات السريعة والوعود (I will call you tomorrow)، ونستعمل (am/is/are + going to + الفعل) للخطط المسبقة.',
+                fr: '1) Passé simple (Past Simple) : pour des actions terminées dans le passé (yesterday, last week). On ajoute -ed aux verbes réguliers, et on utilise V2 pour les verbes irréguliers. À la négation/question on utilise did + base verbale.\n\n2) Futur : on utilise will + base verbale pour les promesses/décisions rapides, et be going to pour les plans déjà prévus.',
+                es: '1) Pasado simple: para acciones terminadas en el pasado. Añadimos -ed a verbos regulares y V2 a los irregulares. En negación/pregunta usamos did + verbo base.\n\n2) Futuro: usamos will + verbo base para promesas, y be going to para planes previos.',
+                examples: [
+                    'We went to the market yesterday.',
+                    'I did not buy a ticket last night.',
+                    'She is going to visit Spain next month.',
+                    'I will call you tomorrow morning.'
+                ],
+                mcq: [
+                    { q: 'Yesterday, I ___ a new book.', opts: ['buy', 'bought', 'buys'], ans: 'bought' },
+                    { q: 'She ___ not go to work yesterday.', opts: ['did', 'do', 'does'], ans: 'did' },
+                    { q: 'We ___ going to travel next week.', opts: ['am', 'is', 'are'], ans: 'are' },
+                    { q: 'I ___ call you tomorrow.', opts: ['will', 'did', 'am'], ans: 'will' },
+                    { q: 'He ___ at the airport early.', opts: ['arrived', 'arrive', 'arrives'], ans: 'arrived' },
+                    { q: 'They will ___ the museum soon.', opts: ['visit', 'visited', 'visiting'], ans: 'visit' }
+                ],
+                mistakes: [
+                    { bad: 'I goed to the market yesterday.', good: 'I went to the market yesterday.' },
+                    { bad: 'She buyed a ticket.', good: 'She bought a ticket.' },
+                    { bad: 'We will going tomorrow.', good: 'We will go tomorrow.' },
+                    { bad: 'He did not went home.', good: 'He did not go home.' },
+                    { bad: 'They was at the airport.', good: 'They were at the airport.' },
+                    { bad: 'I sawed my friend.', good: 'I saw my friend.' }
+                ]
+            },
+            B1: {
+                title: 'Present Perfect • First Conditional • Comparatives',
+                ar: '1) المضارع التام (Present Perfect): يتكون من (have / has + V3). نستعمله لربط الماضي بالحاضر أو لتجارب الحياة بدون ذكر وقت محدد (I have finished my work / She has been to London).\n\n2) الشرط الأول (First Conditional): نستعمله لمواقف محتملة في المستقبل. القاعدة: If + Present Simple, will + الفعل الأصلي.\n\n3) المقارنة (Comparatives): للصفات القصيرة نضيف -er + than (faster than)، وللطويلة نضع more + الصفة + than (more confident than).',
+                fr: '1) Present Perfect : have/has + V3 pour relier le passé au présent ou parler d’expériences.\n\n2) Premier conditionnel : If + présent simple, will + base verbale.\n\n3) Comparatifs : -er + than pour les adjectifs courts, more + adj + than pour les longs.',
+                es: '1) Present Perfect: have/has + V3 para conectar pasado y presente.\n\n2) Primer condicional: If + presente simple, will + verbo base.\n\n3) Comparativos: -er + than para adjetivos cortos y more + adj + than para largos.',
+                examples: [
+                    'I have already finished my work.',
+                    'If it rains tomorrow, I will stay home.',
+                    'Daily practice is more effective than studying once a week.',
+                    'She has lived in Rabat for three years.'
+                ],
+                mcq: [
+                    { q: 'I ___ finished my homework.', opts: ['have', 'has', 'am'], ans: 'have' },
+                    { q: 'If it rains, we ___ stay home.', opts: ['will', 'would', 'did'], ans: 'will' },
+                    { q: 'She has ___ to London twice.', opts: ['be', 'been', 'was'], ans: 'been' },
+                    { q: 'This book is ___ than that one.', opts: ['better', 'more good', 'gooder'], ans: 'better' },
+                    { q: 'If you study, you ___ improve.', opts: ['will', 'did', 'had'], ans: 'will' },
+                    { q: 'He ___ not seen that movie yet.', opts: ['have', 'has', 'did'], ans: 'has' }
+                ],
+                mistakes: [
+                    { bad: 'I have finish my work.', good: 'I have finished my work.' },
+                    { bad: 'She have a great career.', good: 'She has a great career.' },
+                    { bad: 'If it will rain, I stay home.', good: 'If it rains, I will stay home.' },
+                    { bad: 'He has went to the office.', good: 'He has gone to the office.' },
+                    { bad: 'This test is more easy than yesterday.', good: 'This test is easier than yesterday.' },
+                    { bad: 'I am agree with you.', good: 'I agree with you.' }
+                ]
+            },
+            B2: {
+                title: 'Passive Voice • Second Conditional • Reported Speech',
+                ar: '1) المبني للمجهول (Passive Voice): نستعمله عندما يكون الفعل أو النتيجة أهم من الفاعل. القاعدة: (am/is/are/was/were + V3). مثال: The report was written yesterday.\n\n2) الشرط الثاني (Second Conditional): نستعمله لمواقف خيالية أو غير محتملة حالياً. القاعدة: If + Past Simple, would + الفعل الأصلي.\n\n3) الكلام غير المباشر (Reported Speech): عند نقل كلام شخص في الماضي، نرجع الزمن خطوة للوراء (am/is → was، will → would).',
+                fr: '1) Voix passive : be + V3 quand l’action est plus importante que le sujet.\n\n2) Deuxième conditionnel : If + passé simple, would + base verbale pour des situations imaginaires.\n\n3) Discours indirect : on recule généralement le temps d’un cran (is → was, will → would).',
+                es: '1) Voz pasiva: be + V3 cuando la acción es más importante que quien la realiza.\n\n2) Segundo condicional: If + pasado simple, would + verbo base.\n\n3) Estilo indirecto: retrocedemos el tiempo verbal (is → was, will → would).',
+                examples: [
+                    'The final report was written yesterday.',
+                    'If I had more time, I would learn a new language.',
+                    'She said that she would meet the deadline.',
+                    'English is spoken all over the world.'
+                ],
+                mcq: [
+                    { q: 'The report ___ written yesterday.', opts: ['is', 'was', 'were'], ans: 'was' },
+                    { q: 'If I ___ more time, I would travel.', opts: ['have', 'had', 'will have'], ans: 'had' },
+                    { q: 'English is ___ all over the world.', opts: ['speak', 'spoke', 'spoken'], ans: 'spoken' },
+                    { q: 'If she were here, she ___ help us.', opts: ['will', 'would', 'did'], ans: 'would' },
+                    { q: 'She said that she ___ tired.', opts: ['is', 'was', 'will'], ans: 'was' },
+                    { q: 'These emails ___ sent last night.', opts: ['was', 'were', 'are'], ans: 'were' }
+                ],
+                mistakes: [
+                    { bad: 'The book was wrote by him.', good: 'The book was written by him.' },
+                    { bad: 'If I would have time, I go.', good: 'If I had time, I would go.' },
+                    { bad: 'The email is send every day.', good: 'The email is sent every day.' },
+                    { bad: 'If I was you, I will accept.', good: 'If I were you, I would accept.' },
+                    { bad: 'This issue were solved.', good: 'This issue was solved.' },
+                    { bad: 'He suggested me to wait.', good: 'He suggested that I wait.' }
+                ]
+            },
+            C1: {
+                title: 'Third Conditional • Formal Inversion • Advanced Connectors',
+                ar: '1) الشرط الثالث (Third Conditional): للندم أو افتراض عكس ما حدث في الماضي. القاعدة: If + had + V3, would have + V3.\n\n2) التقديم الرسمي (Inversion): في الإنجليزية الراقية والأكاديمية، يمكن حذف If والبدء بـ Had، أو البدء بظروف مثل Never / Rarely مع عكس الفعل المساعد والفاعل (Never have I seen...).\n\n3) الروابط المتقدمة: مثل Despite (يتبعها اسم أو -ing، بدون of) و Although (تتبعها جملة كاملة).',
+                fr: '1) Troisième conditionnel : If + had + V3, would have + V3 pour les regrets passés.\n\n2) Inversion formelle : on peut omettre If et commencer par Had, ou utiliser Never/Rarely + auxiliaire + sujet.\n\n3) Connecteurs avancés : Despite + nom (sans of), Although + phrase complète.',
+                es: '1) Tercer condicional: If + had + V3, would have + V3 para arrepentimientos pasados.\n\n2) Inversión formal: omitir If empezando por Had, o Never/Rarely + auxiliar + sujeto.\n\n3) Conectores avanzados: Despite + sustantivo (sin of).',
+                examples: [
+                    'Had I known earlier, I would have helped you.',
+                    'Never have I seen such a coherent strategy.',
+                    'Despite the delay, the team reached consensus.',
+                    'Rarely do we encounter such resilience.'
+                ],
+                mcq: [
+                    { q: '___ I known earlier, I would have called.', opts: ['If', 'Had', 'Have'], ans: 'Had' },
+                    { q: 'Never ___ I seen such a coherent plan.', opts: ['have', 'did', 'had'], ans: 'have' },
+                    { q: 'If they had prepared, they would have ___.', opts: ['win', 'won', 'winning'], ans: 'won' },
+                    { q: '___ the rain, we finished the project.', opts: ['Despite', 'Despite of', 'Although'], ans: 'Despite' },
+                    { q: 'Had we acted sooner, risks would be ___.', opts: ['mitigate', 'mitigated', 'mitigating'], ans: 'mitigated' },
+                    { q: 'Rarely ___ we reach unanimous consensus.', opts: ['do', 'did', 'does'], ans: 'do' }
+                ],
+                mistakes: [
+                    { bad: 'Had I knew, I would help.', good: 'Had I known, I would have helped.' },
+                    { bad: 'If I would have seen him, I called.', good: 'If I had seen him, I would have called.' },
+                    { bad: 'Never I have seen this.', good: 'Never have I seen this.' },
+                    { bad: 'Rarely we see such integrity.', good: 'Rarely do we see such integrity.' },
+                    { bad: 'Despite of the delay, we won.', good: 'Despite the delay, we won.' },
+                    { bad: 'He insisted to scrutinize it.', good: 'He insisted on scrutinizing it.' }
+                ]
+            }
+        };
+
+        // === DIALOGUES ===
+        const DIALOGUES = {
+            A1: [
+                { who: 'A', line: 'Good morning! Can I have a cup of coffee, please?' },
+                { who: 'B', line: 'Good morning! Sure, would you like some fresh bread too?' },
+                { who: 'A', line: 'Yes, please. I am very hungry this morning.' },
+                { who: 'B', line: 'Here you go. Would you like milk or sugar with your coffee?' },
+                { who: 'A', line: 'Just a little milk, please. How much is it?' },
+                { who: 'B', line: 'It is five dollars. Have a wonderful day!' }
+            ],
+            A2: [
+                { who: 'A', line: 'Excuse me, where is the airport bus stop?' },
+                { who: 'B', line: 'It is right next to the train station on the next street.' },
+                { who: 'A', line: 'Thank you! How often does the bus leave?' },
+                { who: 'B', line: 'It leaves every twenty minutes. Do you have your ticket?' },
+                { who: 'A', line: 'Yes, I bought it online yesterday morning.' },
+                { who: 'B', line: 'Great! You still have ten minutes. Have a safe journey!' }
+            ],
+            B1: [
+                { who: 'A', line: 'How do you stay confident when speaking English?' },
+                { who: 'B', line: 'I practice for fifteen minutes every single day without stopping.' },
+                { who: 'A', line: 'Do you worry about making mistakes when you talk?' },
+                { who: 'B', line: 'Not anymore. I learned that every mistake is a useful lesson.' },
+                { who: 'A', line: 'That is really good advice. I will try to do the same.' },
+                { who: 'B', line: 'You will see clear progress if you stay patient and consistent.' }
+            ],
+            B2: [
+                { who: 'A', line: 'Do you think we can meet the deadline on Friday?' },
+                { who: 'B', line: 'Yes, if we keep our workflow efficient and well organized.' },
+                { who: 'A', line: 'Should we review the budget before sending the final report?' },
+                { who: 'B', line: 'Definitely. Double-checking for accuracy will prevent any delay.' },
+                { who: 'A', line: 'I will share my constructive feedback with the team this afternoon.' },
+                { who: 'B', line: 'Perfect. Good collaboration always leads to reliable results.' }
+            ],
+            C1: [
+                { who: 'A', line: 'We should scrutinize the operational risks before launching.' },
+                { who: 'B', line: 'Agreed. A pragmatic plan will help us reach a broad consensus.' },
+                { who: 'A', line: 'Had we ignored those early discrepancies, we would have faced major delays.' },
+                { who: 'B', line: 'Indeed. Rigorous analysis must always be balanced with flexibility.' },
+                { who: 'A', line: 'Let us present a coherent strategy to all key stakeholders tomorrow.' },
+                { who: 'B', line: 'Sounds excellent. Clarity and precision will make our proposal compelling.' }
+            ]
+        };
+
+        // === COMPLETE SENTENCES (FILL IN THE BLANKS) ===
+        const COMPLETE_DATA = {
+            A1: [
+                { s: 'I ___ water every morning.', opts: ['drink', 'drinks', 'am'], ans: 'drink' },
+                { s: 'She ___ a happy student.', opts: ['are', 'is', 'am'], ans: 'is' },
+                { s: 'They ___ to school by bus.', opts: ['go', 'goes', 'is'], ans: 'go' },
+                { s: 'Please close the ___.', opts: ['door', 'happy', 'fast'], ans: 'door' },
+                { s: 'He eats an ___ every day.', opts: ['apple', 'chair', 'week'], ans: 'apple' },
+                { s: 'Today is Monday, ___ is Tuesday.', opts: ['morning', 'tomorrow', 'night'], ans: 'tomorrow' },
+                { s: 'We ___ a big house.', opts: ['have', 'has', 'is'], ans: 'have' },
+                { s: 'Good ___, how are you?', opts: ['morning', 'table', 'car'], ans: 'morning' },
+                { s: 'She drinks warm ___ at night.', opts: ['milk', 'window', 'book'], ans: 'milk' },
+                { s: 'This train is very ___.', opts: ['fast', 'door', 'week'], ans: 'fast' }
+            ],
+            A2: [
+                { s: 'Yesterday, we ___ a train ticket.', opts: ['buy', 'bought', 'buys'], ans: 'bought' },
+                { s: 'The weather ___ sunny yesterday.', opts: ['is', 'was', 'were'], ans: 'was' },
+                { s: 'She will ___ at the airport at noon.', opts: ['arrive', 'arrived', 'arrives'], ans: 'arrive' },
+                { s: 'There is a 20% ___ at the market.', opts: ['discount', 'bridge', 'empty'], ans: 'discount' },
+                { s: 'Can I ___ your pen for a minute?', opts: ['borrow', 'forget', 'quiet'], ans: 'borrow' },
+                { s: 'My ___ is very kind to everyone.', opts: ['neighbor', 'ticket', 'kitchen'], ans: 'neighbor' },
+                { s: 'Please check the bus ___.', opts: ['schedule', 'luggage', 'rainy'], ans: 'schedule' },
+                { s: 'Pack ___ clothes for the trip.', opts: ['warm', 'cheap', 'empty'], ans: 'warm' },
+                { s: 'He did not ___ to school yesterday.', opts: ['go', 'went', 'gone'], ans: 'go' },
+                { s: 'Have a safe ___ to Spain!', opts: ['journey', 'price', 'shoes'], ans: 'journey' }
+            ],
+            B1: [
+                { s: 'I have ___ my homework.', opts: ['finish', 'finished', 'finishing'], ans: 'finished' },
+                { s: 'If it rains, I ___ stay home.', opts: ['will', 'would', 'did'], ans: 'will' },
+                { s: 'Practice helps you ___ faster.', opts: ['improve', 'improved', 'improves'], ans: 'improve' },
+                { s: 'Do not miss this great ___.', opts: ['opportunity', 'mistake', 'sugar'], ans: 'opportunity' },
+                { s: 'Speak with a ___ voice.', opts: ['confident', 'empty', 'slow'], ans: 'confident' },
+                { s: 'Reading every day is a good ___.', opts: ['habit', 'reason', 'amount'], ans: 'habit' },
+                { s: 'Learn from every ___ you make.', opts: ['mistake', 'goal', 'community'], ans: 'mistake' },
+                { s: 'She has ___ in this city for years.', opts: ['live', 'lived', 'living'], ans: 'lived' },
+                { s: 'We must protect the ___.', opts: ['environment', 'advice', 'opinion'], ans: 'environment' },
+                { s: 'Small efforts lead to great ___.', opts: ['success', 'delay', 'amount'], ans: 'success' }
+            ],
+            B2: [
+                { s: 'If I ___ more time, I would learn Spanish.', opts: ['have', 'had', 'will have'], ans: 'had' },
+                { s: 'We need to meet the ___ before Friday.', opts: ['deadline', 'advice', 'ticket'], ans: 'deadline' },
+                { s: 'Thank you for your constructive ___.', opts: ['feedback', 'delay', 'budget'], ans: 'feedback' },
+                { s: 'She is a very ___ colleague.', opts: ['reliable', 'empty', 'slow'], ans: 'reliable' },
+                { s: 'Try to see it from another ___.', opts: ['perspective', 'window', 'dinner'], ans: 'perspective' },
+                { s: 'We need an ___ workflow.', opts: ['efficient', 'expensive', 'early'], ans: 'efficient' },
+                { s: 'The report was ___ yesterday.', opts: ['write', 'wrote', 'written'], ans: 'written' },
+                { s: 'Health is always my top ___.', opts: ['priority', 'conflict', 'delay'], ans: 'priority' },
+                { s: 'They reached a fair ___ today.', opts: ['compromise', 'budget', 'resource'], ans: 'compromise' },
+                { s: 'Avoid any unnecessary ___ in delivery.', opts: ['delay', 'accuracy', 'balance'], ans: 'delay' }
+            ],
+            C1: [
+                { s: 'Had I ___ earlier, I would have helped you.', opts: ['know', 'knew', 'known'], ans: 'known' },
+                { s: 'A ___ approach prevents unnecessary delays.', opts: ['pragmatic', 'ambiguous', 'tired'], ans: 'pragmatic' },
+                { s: 'We must ___ every detail carefully.', opts: ['scrutinize', 'forget', 'fluctuate'], ans: 'scrutinize' },
+                { s: 'They reached a broad ___ today.', opts: ['consensus', 'constraint', 'nuance'], ans: 'consensus' },
+                { s: 'Steps to ___ operational risks are vital.', opts: ['mitigate', 'deteriorate', 'delay'], ans: 'mitigate' },
+                { s: 'Her speech was remarkably ___.', opts: ['eloquent', 'obsolete', 'ambiguous'], ans: 'eloquent' },
+                { s: 'Never ___ I seen such a coherent plan.', opts: ['have', 'did', 'am'], ans: 'have' },
+                { s: '___ the rain, we finished the project.', opts: ['Despite', 'Despite of', 'Although'], ans: 'Despite' },
+                { s: 'Replace ___ tools with modern ones.', opts: ['obsolete', 'resilient', 'feasible'], ans: 'obsolete' },
+                { s: 'Build a ___ team for uncertain times.', opts: ['resilient', 'ambiguous', 'jargon'], ans: 'resilient' }
+            ]
+        };
+
+        // === SENTENCE BUILDER ===
+        const BUILD_DATA = {
+            A1: [
+                { words: ['drink', 'I', 'every', 'water', 'day.'], target: 'I drink water every day.' },
+                { words: ['is', 'my', 'She', 'friend.'], target: 'She is my friend.' },
+                { words: ['morning!', 'Good', 'my', 'friend,'], target: 'Good morning, my friend!' },
+                { words: ['book', 'Read', 'this', 'now.'], target: 'Read this book now.' },
+                { words: ['love', 'I', 'family.', 'my'], target: 'I love my family.' },
+                { words: ['close', 'Please', 'door.', 'the'], target: 'Please close the door.' },
+                { words: ['small.', 'is', 'house', 'My'], target: 'My house is small.' },
+                { words: ['happy', 'am', 'I', 'today.'], target: 'I am happy today.' },
+                { words: ['is', 'train', 'fast.', 'This'], target: 'This train is fast.' },
+                { words: ['coffee,', 'One', 'of', 'cup', 'please.'], target: 'One cup of coffee, please.' }
+            ],
+            A2: [
+                { words: ['went', 'We', 'the', 'to', 'market.'], target: 'We went to the market.' },
+                { words: ['is', 'The', 'today.', 'weather', 'nice'], target: 'The weather is nice today.' },
+                { words: ['train', 'Buy', 'ticket.', 'a'], target: 'Buy a train ticket.' },
+                { words: ['arrived', 'We', 'early.', 'airport', 'the', 'at'], target: 'We arrived at the airport early.' },
+                { words: ['call', 'will', 'I', 'tomorrow.', 'you'], target: 'I will call you tomorrow.' },
+                { words: ['borrow', 'I', 'Can', 'pen?', 'your'], target: 'Can I borrow your pen?' },
+                { words: ['is', 'My', 'kind.', 'very', 'neighbor'], target: 'My neighbor is very kind.' },
+                { words: ['bus', 'the', 'Check', 'schedule.'], target: 'Check the bus schedule.' },
+                { words: ['clothes.', 'warm', 'Pack', 'your'], target: 'Pack your warm clothes.' },
+                { words: ['safe', 'a', 'Have', 'journey!'], target: 'Have a safe journey!' }
+            ],
+            B1: [
+                { words: ['have', 'I', 'my', 'finished', 'work.'], target: 'I have finished my work.' },
+                { words: ['confidence.', 'with', 'Speak'], target: 'Speak with confidence.' },
+                { words: ['solution.', 'found', 'We', 'clear', 'a'], target: 'We found a clear solution.' },
+                { words: ['Manage', 'wisely.', 'time', 'your'], target: 'Manage your time wisely.' },
+                { words: ['is', 'Reading', 'habit.', 'great', 'a'], target: 'Reading is a great habit.' },
+                { words: ['from', 'mistake.', 'every', 'Learn'], target: 'Learn from every mistake.' },
+                { words: ['a', 'goal.', 'daily', 'Set'], target: 'Set a daily goal.' },
+                { words: ['the', 'Protect', 'environment.'], target: 'Protect the environment.' },
+                { words: ['this', 'miss', 'Do', 'not', 'opportunity.'], target: 'Do not miss this opportunity.' },
+                { words: ['daily', 'your', 'Track', 'progress.'], target: 'Track your daily progress.' }
+            ],
+            B2: [
+                { words: ['our', 'Let us', 'long-term', 'strategy.', 'discuss'], target: 'Let us discuss our long-term strategy.' },
+                { words: ['Meet', 'Friday.', 'deadline', 'the', 'on'], target: 'Meet the deadline on Friday.' },
+                { words: ['for', 'Thank', 'feedback.', 'your', 'you'], target: 'Thank you for your feedback.' },
+                { words: ['priority.', 'top', 'my', 'Health', 'is'], target: 'Health is my top priority.' },
+                { words: ['reached', 'compromise.', 'fair', 'a', 'We'], target: 'We reached a fair compromise.' },
+                { words: ['an', 'workflow.', 'need', 'We', 'efficient'], target: 'We need an efficient workflow.' },
+                { words: ['a', 'She', 'colleague.', 'is', 'reliable'], target: 'She is a reliable colleague.' },
+                { words: ['the', 'within', 'Stay', 'budget.'], target: 'Stay within the budget.' },
+                { words: ['healthy', 'Keep', 'balance.', 'a'], target: 'Keep a healthy balance.' },
+                { words: ['yesterday.', 'written', 'was', 'report', 'The'], target: 'The report was written yesterday.' }
+            ],
+            C1: [
+                { words: ['every', 'detail.', 'scrutinize', 'We', 'must'], target: 'We must scrutinize every detail.' },
+                { words: ['approach.', 'pragmatic', 'a', 'Adopt'], target: 'Adopt a pragmatic approach.' },
+                { words: ['Avoid', 'statements.', 'ambiguous'], target: 'Avoid ambiguous statements.' },
+                { words: ['broad', 'reached', 'They', 'consensus.', 'a'], target: 'They reached a broad consensus.' },
+                { words: ['team.', 'resilient', 'a', 'Build'], target: 'Build a resilient team.' },
+                { words: ['risks.', 'operational', 'Mitigate'], target: 'Mitigate operational risks.' },
+                { words: ['a', 'Present', 'strategy.', 'coherent'], target: 'Present a coherent strategy.' },
+                { words: ['obsolete', 'Replace', 'tools.'], target: 'Replace obsolete tools.' },
+                { words: ['innovation', 'Foster', 'work.', 'at'], target: 'Foster innovation at work.' },
+                { words: ['with', 'always.', 'Act', 'integrity'], target: 'Act with integrity always.' }
+            ]
+        };
+
+        // === DICTATION ===
+        const DICTATION_DATA = {
+            A1: [
+                'Good morning, my friend.',
+                'I read a book every day.',
+                'Please close the door.',
+                'I drink water every morning.',
+                'My house is small.',
+                'She is my best friend.',
+                'Open the window, please.',
+                'I love my family.',
+                'This train is very fast.',
+                'See you tomorrow morning.'
+            ],
+            A2: [
+                'We arrived at the airport early.',
+                'The food at the market is fresh.',
+                'Can I borrow your pen?',
+                'The weather is sunny today.',
+                'Check the bus schedule.',
+                'My neighbor is very kind.',
+                'Pack your warm clothes.',
+                'Buy a train ticket.',
+                'I will call you tomorrow.',
+                'Have a safe journey.'
+            ],
+            B1: [
+                'Daily practice helps you improve.',
+                'Do not miss this opportunity.',
+                'Manage your time wisely.',
+                'We found a clear solution.',
+                'Learn from every mistake.',
+                'Reading is a great habit.',
+                'Speak with a confident voice.',
+                'Set a clear daily goal.',
+                'Protect the local environment.',
+                'Track your daily progress.'
+            ],
+            B2: [
+                'Thank you for your constructive feedback.',
+                'Health is always my top priority.',
+                'We need an efficient workflow.',
+                'She is a reliable colleague.',
+                'Keep a healthy balance.',
+                'Meet the deadline on Friday.',
+                'We reached a fair compromise.',
+                'Stay within the budget.',
+                'The report was written yesterday.',
+                'Avoid any unnecessary delay.'
+            ],
+            C1: [
+                'We need a pragmatic strategy to mitigate risks.',
+                'They reached a clear consensus today.',
+                'Scrutinize every detail carefully.',
+                'Present a coherent strategy.',
+                'Change is often inevitable.',
+                'Avoid ambiguous statements.',
+                'Build a resilient team.',
+                'Replace obsolete tools quickly.',
+                'Foster innovation at work.',
+                'Act with integrity always.'
+            ]
+        };
+
+        // === QUIZ & PLACEMENT TEST ===
+        const QUIZ_BANK = [
+            { lvl: 'A1', q: 'She ___ a doctor.', opts: ['am', 'is', 'are'], ans: 1 },
+            { lvl: 'A1', q: 'I ___ water every morning.', opts: ['drink', 'drinks', 'drinking'], ans: 0 },
+            { lvl: 'A1', q: 'They ___ to school every day.', opts: ['go', 'goes', 'is'], ans: 0 },
+            { lvl: 'A1', q: 'What is the opposite of "big"?', opts: ['small', 'fast', 'easy'], ans: 0 },
+            { lvl: 'A1', q: 'Please ___ the window.', opts: ['open', 'morning', 'happy'], ans: 0 },
+            { lvl: 'A1', q: 'Today is Monday, ___ is Tuesday.', opts: ['tomorrow', 'night', 'week'], ans: 0 },
+            { lvl: 'A1', q: 'We ___ a small house.', opts: ['have', 'has', 'is'], ans: 0 },
+            { lvl: 'A1', q: 'She ___ milk every night.', opts: ['drink', 'drinks', 'drinking'], ans: 1 },
+            { lvl: 'A1', q: 'Good ___, how are you?', opts: ['morning', 'table', 'car'], ans: 0 },
+            { lvl: 'A1', q: 'This train is very ___.', opts: ['fast', 'door', 'week'], ans: 0 },
+            { lvl: 'A2', q: 'Yesterday, we ___ to the beach.', opts: ['go', 'went', 'gone'], ans: 1 },
+            { lvl: 'A2', q: 'What is the past of "buy"?', opts: ['buyed', 'bought', 'buys'], ans: 1 },
+            { lvl: 'A2', q: 'She will ___ at noon.', opts: ['arrive', 'arrived', 'arrives'], ans: 0 },
+            { lvl: 'A2', q: 'Keep your ___ close at the airport.', opts: ['luggage', 'weather', 'discount'], ans: 0 },
+            { lvl: 'A2', q: 'The opposite of "expensive" is ___.', opts: ['cheap', 'early', 'empty'], ans: 0 },
+            { lvl: 'A2', q: 'Can I ___ your phone?', opts: ['borrow', 'forget', 'dinner'], ans: 0 },
+            { lvl: 'A2', q: 'The weather ___ sunny yesterday.', opts: ['is', 'was', 'were'], ans: 1 },
+            { lvl: 'A2', q: 'He did not ___ to school yesterday.', opts: ['go', 'went', 'gone'], ans: 0 },
+            { lvl: 'A2', q: 'Please check the bus ___.', opts: ['schedule', 'shoes', 'rainy'], ans: 0 },
+            { lvl: 'A2', q: 'Have a safe ___ to Spain!', opts: ['journey', 'price', 'empty'], ans: 0 },
+            { lvl: 'B1', q: 'I have ___ finished my homework.', opts: ['already', 'yesterday', 'ago'], ans: 0 },
+            { lvl: 'B1', q: 'If it rains, I ___ stay home.', opts: ['would', 'will', 'did'], ans: 1 },
+            { lvl: 'B1', q: 'Practice helps you ___ faster.', opts: ['improve', 'improved', 'improves'], ans: 0 },
+            { lvl: 'B1', q: 'We found a clear ___.', opts: ['solution', 'mistake', 'amount'], ans: 0 },
+            { lvl: 'B1', q: 'Speak with a ___ voice.', opts: ['confident', 'empty', 'tired'], ans: 0 },
+            { lvl: 'B1', q: 'Reading is a great ___.', opts: ['habit', 'reason', 'future'], ans: 0 },
+            { lvl: 'B1', q: 'She has ___ in this city for years.', opts: ['live', 'lived', 'living'], ans: 1 },
+            { lvl: 'B1', q: 'Do not miss this great ___.', opts: ['opportunity', 'mistake', 'sugar'], ans: 0 },
+            { lvl: 'B1', q: 'Learn from every ___.', opts: ['mistake', 'goal', 'community'], ans: 0 },
+            { lvl: 'B1', q: 'We must protect the ___.', opts: ['environment', 'advice', 'opinion'], ans: 0 },
+            { lvl: 'B2', q: 'If I ___ rich, I would travel the world.', opts: ['am', 'were', 'will be'], ans: 1 },
+            { lvl: 'B2', q: 'The report ___ written yesterday.', opts: ['is', 'was', 'were'], ans: 1 },
+            { lvl: 'B2', q: 'Meet the ___ on Friday.', opts: ['deadline', 'advice', 'ticket'], ans: 0 },
+            { lvl: 'B2', q: 'Thank you for your ___.', opts: ['feedback', 'delay', 'budget'], ans: 0 },
+            { lvl: 'B2', q: 'She is a ___ colleague.', opts: ['reliable', 'slow', 'empty'], ans: 0 },
+            { lvl: 'B2', q: 'We need an ___ workflow.', opts: ['efficient', 'early', 'quiet'], ans: 0 },
+            { lvl: 'B2', q: 'Health is always my top ___.', opts: ['priority', 'conflict', 'delay'], ans: 0 },
+            { lvl: 'B2', q: 'They reached a fair ___ today.', opts: ['compromise', 'budget', 'resource'], ans: 0 },
+            { lvl: 'B2', q: 'Avoid any unnecessary ___ in delivery.', opts: ['delay', 'accuracy', 'balance'], ans: 0 },
+            { lvl: 'B2', q: 'Try to see it from another ___.', opts: ['perspective', 'window', 'dinner'], ans: 0 },
+            { lvl: 'C1', q: '___ I known earlier, I would have called you.', opts: ['If', 'Had', 'Have'], ans: 1 },
+            { lvl: 'C1', q: 'Adopt a ___ approach.', opts: ['pragmatic', 'ambiguous', 'obsolete'], ans: 0 },
+            { lvl: 'C1', q: 'We must ___ every detail.', opts: ['scrutinize', 'fluctuate', 'forget'], ans: 0 },
+            { lvl: 'C1', q: 'They reached a broad ___.', opts: ['consensus', 'constraint', 'nuance'], ans: 0 },
+            { lvl: 'C1', q: 'Steps to ___ risks are vital.', opts: ['mitigate', 'deteriorate', 'delay'], ans: 0 },
+            { lvl: 'C1', q: 'Never ___ I seen such resilience.', opts: ['have', 'did', 'am'], ans: 0 },
+            { lvl: 'C1', q: '___ the rain, we finished the project.', opts: ['Despite', 'Despite of', 'Although'], ans: 0 },
+            { lvl: 'C1', q: 'Her speech was remarkably ___.', opts: ['eloquent', 'obsolete', 'ambiguous'], ans: 0 },
+            { lvl: 'C1', q: 'Replace ___ tools with modern ones.', opts: ['obsolete', 'resilient', 'feasible'], ans: 0 },
+            { lvl: 'C1', q: 'Build a ___ team for uncertain times.', opts: ['resilient', 'ambiguous', 'jargon'], ans: 0 }
+        ];
+
+        // === INDEPENDENT PLACEMENT TEST (10 QUESTIONS: 2 PER LEVEL) ===
+        const PLACEMENT_QUESTIONS = [
+            { lvl: 'A1', q: 'Hello, my name ___ Karim.', opts: ['am', 'is', 'are'], ans: 1 },
+            { lvl: 'A1', q: 'I ___ two sisters and one brother.', opts: ['have', 'has', 'is'], ans: 0 },
+            { lvl: 'A2', q: 'Last night, I ___ a very good movie.', opts: ['watch', 'watched', 'watching'], ans: 1 },
+            { lvl: 'A2', q: 'We are going to ___ Spain next summer.', opts: ['visit', 'visited', 'visiting'], ans: 0 },
+            { lvl: 'B1', q: 'She has ___ in Casablanca since 2020.', opts: ['live', 'lived', 'living'], ans: 1 },
+            { lvl: 'B1', q: 'This exercise is ___ than the previous one.', opts: ['easy', 'easier', 'more easy'], ans: 1 },
+            { lvl: 'B2', q: 'If I ___ you, I would accept that offer.', opts: ['am', 'were', 'will be'], ans: 1 },
+            { lvl: 'B2', q: 'The project was ___ ahead of schedule.', opts: ['complete', 'completed', 'completing'], ans: 1 },
+            { lvl: 'C1', q: 'Seldom ___ such remarkable dedication.', opts: ['we see', 'do we see', 'we saw'], ans: 1 },
+            { lvl: 'C1', q: 'Had the team acted faster, the loss ___ avoided.', opts: ['would be', 'would have been', 'will be'], ans: 1 }
+        ];
+
+        // === INDEPENDENT DAILY CHALLENGE POOL (ROTATES DAILY) ===
+        const DAILY_CHALLENGE_POOL = [
+            { q: 'Choose the correct sentence:', opts: ['He go to school.', 'He goes to school.', 'He going to school.'], ans: 1 },
+            { q: 'What is the plural of "child"?', opts: ['childs', 'children', 'childes'], ans: 1 },
+            { q: 'Which word is a synonym of "fast"?', opts: ['quick', 'slow', 'late'], ans: 0 },
+            { q: 'I ___ coffee every morning.', opts: ['drinks', 'drink', 'am drink'], ans: 1 },
+            { q: 'She ___ her keys yesterday.', opts: ['lose', 'lost', 'losed'], ans: 1 },
+            { q: 'They ___ watching TV right now.', opts: ['is', 'are', 'am'], ans: 1 },
+            { q: 'What is the opposite of "strong"?', opts: ['weak', 'tall', 'loud'], ans: 0 },
+            { q: 'I have ___ finished reading that book.', opts: ['already', 'yesterday', 'tomorrow'], ans: 0 },
+            { q: 'We ___ to the airport two hours ago.', opts: ['go', 'went', 'gone'], ans: 1 },
+            { q: 'If you study hard, you ___ pass.', opts: ['will', 'would', 'did'], ans: 0 },
+            { q: 'The opposite of "early" is ___.', opts: ['fast', 'late', 'near'], ans: 1 },
+            { q: 'Can you ___ me with this bag?', opts: ['help', 'helps', 'helping'], ans: 0 },
+            { q: 'He is interested ___ learning English.', opts: ['on', 'at', 'in'], ans: 2 },
+            { q: 'She speaks English very ___.', opts: ['good', 'well', 'best'], ans: 1 },
+            { q: 'There ___ many books on the table.', opts: ['is', 'are', 'be'], ans: 1 }
+        ];
+
+        // === APP STATE ===
+        const STORAGE_KEY = 'englishflow_v2_state';
+        let state = {
+            lang: 'ar',
+            level: 'A1',
+            tab: 'vocab',
+            accent: 'en-US',
+            dark: false,
+            xp: 0,
+            streak: 0,
+            lastActive: '',
+            dailyGoal: 5,
+            favs: [],
+            vocabSeries: 0
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) state = { ...state, ...JSON.parse(raw) };
+            } catch (e) {}
+        }
+
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        function addXP(points) {
+            state.xp += points;
+            const today = new Date().toISOString().slice(0, 10);
+            if (state.lastActive !== today) {
+                state.streak += 1;
+                state.lastActive = today;
+            }
+            saveState();
+            updateHeaderStats();
+        }
+
+        // === SPEECH ===
+        let availableVoices = [];
+        function loadVoices() {
+            if (!('speechSynthesis' in window)) return;
+            availableVoices = window.speechSynthesis.getVoices() || [];
+        }
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function pickBestVoice(accent) {
+            if (!availableVoices.length) loadVoices();
+            const langPrefix = accent.toLowerCase();
+            const matching = availableVoices.filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(langPrefix));
+            const candidates = matching.length
+                ? matching
+                : availableVoices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+
+            // Prioritise clearer Natural / Google / Microsoft voices
+            const preferred = candidates.find(v => /natural|neural|google|microsoft/i.test(v.name));
+            return preferred || candidates[0] || null;
+        }
+
+        function speak(text, rate = 0.85) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = state.accent;
+            u.rate = state.accent === 'en-GB' ? Math.min(rate, 0.84) : rate;
+            u.pitch = 1.0;
+            u.volume = 1.0;
+            const voice = pickBestVoice(state.accent);
+            if (voice) u.voice = voice;
+            window.speechSynthesis.speak(u);
+        }
+
+        // === WORD OF THE DAY ===
+        function getWordOfTheDay() {
+            const all = Object.values(VOCAB).flat();
+            const dayIndex = Math.floor(Date.now() / 86400000) % all.length;
+            return all[dayIndex];
+        }
+
+        function updateHeaderStats() {
+            document.getElementById('xp-count').textContent = state.xp;
+            document.getElementById('streak-count').textContent = state.streak;
+            const t = UI[state.lang];
+            document.getElementById('daily-goal-btn').textContent = `⏱️ ${state.dailyGoal} ${t.goalUnit}`;
+            document.getElementById('accent-btn').textContent = state.accent === 'en-US' ? '🇺🇸 US' : '🇬🇧 UK';
+        }
+
+        function applyLanguage() {
+            const t = UI[state.lang];
+            document.documentElement.lang = state.lang;
+            document.documentElement.dir = t.dir;
+            document.getElementById('app-subtitle').textContent = t.subtitle;
+            document.getElementById('wotd-label').textContent = t.wotd;
+            document.getElementById('wotd-speak').textContent = t.listen;
+            document.getElementById('wotd-slow').textContent = t.slow;
+            document.getElementById('daily-challenge-btn').textContent = t.dcBtn;
+            document.getElementById('placement-test-btn').textContent = t.ptBtn;
+            document.getElementById('dialogues-btn').textContent = t.dlgBtn;
+            document.getElementById('choose-level-title').textContent = t.chooseLevel;
+            document.getElementById('dc-title').textContent = t.dcTitle;
+            document.getElementById('pt-title').textContent = t.ptTitle;
+            document.getElementById('dlg-title').textContent = t.dlgTitle;
+            document.getElementById('app-footer').textContent = t.footer;
+
+            const w = getWordOfTheDay();
+            document.getElementById('wotd-word').textContent = w.en;
+            document.getElementById('wotd-tr').textContent = w[state.lang];
+            document.getElementById('wotd-ex').textContent = `"${w.ex}"`;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.className = btn.dataset.lang === state.lang
+                    ? 'lang-btn px-2 py-1 rounded-lg bg-indigo-600 text-white cursor-pointer'
+                    : 'lang-btn px-2 py-1 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer';
+            });
+
+            if (state.dark) document.documentElement.classList.add('dark');
+            else document.documentElement.classList.remove('dark');
+
+            updateHeaderStats();
+            renderLevels();
+            renderTabs();
+            renderContent();
+        }
+
+        function renderLevels() {
+            const bar = document.getElementById('levels-bar');
+            bar.innerHTML = LEVELS.map(l => {
+                const active = l.id === state.level;
+                return `
+                    <button type="button" data-lvl="${l.id}" class="py-2.5 px-1 rounded-2xl text-center transition cursor-pointer border ${
+                        active
+                            ? 'bg-indigo-600 text-white border-indigo-600 shadow'
+                            : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+                    }">
+                        <div class="text-sm sm:text-base font-extrabold">${l.id}</div>
+                        <div class="text-[11px] opacity-85 truncate">${l[state.lang]}</div>
+                    </button>
+                `;
+            }).join('');
+            bar.querySelectorAll('[data-lvl]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.level = btn.dataset.lvl;
+                    state.vocabSeries = 0;
+                    saveState();
+                    renderLevels();
+                    renderContent();
+                });
+            });
+        }
+
+        function renderTabs() {
+            const bar = document.getElementById('tabs-bar');
+            const t = UI[state.lang].tabs;
+            const tabKeys = ['vocab', 'fav', 'grammar', 'verbs', 'complete', 'build', 'dictation', 'reading', 'quiz', 'privacy'];
+            bar.innerHTML = tabKeys.map(k => {
+                const active = state.tab === k;
+                const badge = k === 'fav' && state.favs.length ? ` (${state.favs.length})` : '';
+                return `
+                    <button type="button" data-tab="${k}" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer border ${
+                        active
+                            ? 'bg-indigo-600 text-white border-indigo-600 shadow'
+                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                    }">${t[k]}${badge}</button>
+                `;
+            }).join('');
+            bar.querySelectorAll('[data-tab]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.tab = btn.dataset.tab;
+                    saveState();
+                    renderTabs();
+                    renderContent();
+                });
+            });
+        }
+
+        function renderContent() {
+            const area = document.getElementById('content-area');
+            const t = UI[state.lang];
+
+            if (state.tab === 'vocab') {
+                const list = VOCAB[state.level] || VOCAB.A1;
+                const seriesCount = Math.ceil(list.length / 10);
+                if (state.vocabSeries >= seriesCount) state.vocabSeries = 0;
+                const start = state.vocabSeries * 10;
+                const slice = list.slice(start, start + 10);
+
+                const seriesBtns = seriesCount > 1
+                    ? `<div class="flex flex-wrap gap-2 mb-4">${Array.from({ length: seriesCount }, (_, i) => `
+                        <button type="button" data-vs="${i}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer border ${
+                            i === state.vocabSeries
+                                ? 'bg-indigo-600 text-white border-indigo-600'
+                                : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+                        }">${t.series} ${i + 1} (${i * 10 + 1}–${Math.min((i + 1) * 10, list.length)})</button>
+                    `).join('')}</div>`
+                    : '';
+
+                area.innerHTML = seriesBtns + `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${slice.map(w => {
+                    const isFav = state.favs.includes(w.en);
+                    return `
+                        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 flex flex-col justify-between gap-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400" dir="ltr">${w.en}</div>
+                                    <div class="text-sm font-bold">${w[state.lang]}</div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <button type="button" data-speak="${w.en}" class="w-8 h-8 rounded-full bg-white dark:bg-slate-700 shadow-sm text-xs cursor-pointer">🔊</button>
+                                    <button type="button" data-slow="${w.en}" class="w-8 h-8 rounded-full bg-white dark:bg-slate-700 shadow-sm text-xs cursor-pointer">🐢</button>
+                                    <button type="button" data-fav="${w.en}" class="w-8 h-8 rounded-full bg-white dark:bg-slate-700 shadow-sm text-sm cursor-pointer ${isFav ? 'text-amber-500' : 'text-slate-400'}">${isFav ? '★' : '☆'}</button>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 italic" dir="ltr">"${w.ex}"</p>
+                        </div>
+                    `;
+                }).join('')}</div>`;
+
+                area.querySelectorAll('[data-vs]').forEach(b => b.addEventListener('click', () => {
+                    state.vocabSeries = Number(b.dataset.vs);
+                    renderContent();
+                }));
+                area.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', () => speak(b.dataset.speak, 0.92)));
+                area.querySelectorAll('[data-slow]').forEach(b => b.addEventListener('click', () => speak(b.dataset.slow, 0.65)));
+                area.querySelectorAll('[data-fav]').forEach(b => b.addEventListener('click', () => {
+                    const word = b.dataset.fav;
+                    if (state.favs.includes(word)) state.favs = state.favs.filter(x => x !== word);
+                    else state.favs.push(word);
+                    saveState();
+                    renderTabs();
+                    renderContent();
+                }));
+                return;
+            }
+
+            if (state.tab === 'fav') {
+                const all = Object.values(VOCAB).flat();
+                const favWords = all.filter(w => state.favs.includes(w.en));
+                if (!favWords.length) {
+                    area.innerHTML = `<div class="text-center py-10 text-sm text-slate-500 dark:text-slate-400 font-semibold">${t.noFav}</div>`;
+                    return;
+                }
+                area.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${favWords.map(w => `
+                    <div class="p-4 rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/40 dark:bg-amber-950/20 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-base font-extrabold" dir="ltr">${w.en}</div>
+                            <div class="text-sm">${w[state.lang]}</div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button type="button" data-speak="${w.en}" class="w-8 h-8 rounded-full bg-white dark:bg-slate-800 text-xs cursor-pointer">🔊</button>
+                            <button type="button" data-unfav="${w.en}" class="w-8 h-8 rounded-full bg-white dark:bg-slate-800 text-amber-500 text-sm cursor-pointer">★</button>
+                        </div>
+                    </div>
+                `).join('')}</div>`;
+                area.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', () => speak(b.dataset.speak)));
+                area.querySelectorAll('[data-unfav]').forEach(b => b.addEventListener('click', () => {
+                    state.favs = state.favs.filter(x => x !== b.dataset.unfav);
+                    saveState();
+                    renderTabs();
+                    renderContent();
+                }));
+                return;
+            }
+
+            if (state.tab === 'grammar') {
+                const g = GRAMMAR_DATA[state.level] || GRAMMAR_DATA.A1;
+                area.innerHTML = `
+                    <div class="space-y-5">
+                        <h3 class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400" dir="ltr">${g.title}</h3>
+                        <p class="text-sm sm:text-base leading-relaxed p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 whitespace-pre-line">${g[state.lang]}</p>
+                        <div class="space-y-2">
+                            ${g.examples.map(ex => `
+                                <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2" dir="ltr">
+                                    <span class="font-semibold text-sm">${ex}</span>
+                                    <button type="button" data-speak="${ex}" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-xs cursor-pointer">🔊</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+                            <h4 class="font-extrabold text-sm">📝 ${t.gMcqTitle} (${g.mcq.length})</h4>
+                            ${g.mcq.map((m, idx) => `
+                                <div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+                                    <div class="font-bold text-sm" dir="ltr">${idx + 1}. ${m.q}</div>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${m.opts.map(o => `<button type="button" data-gmcq="${idx}" data-val="${o}" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 text-xs font-bold cursor-pointer" dir="ltr">${o}</button>`).join('')}
+                                    </div>
+                                    <div id="gmcq-fb-${idx}" class="text-xs font-bold"></div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+                            <h4 class="font-extrabold text-sm">🔍 ${t.gMistakesTitle} (${g.mistakes.length})</h4>
+                            ${g.mistakes.map((mk, idx) => `
+                                <div class="p-3 rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20 space-y-2">
+                                    <div class="text-sm font-bold text-rose-600 dark:text-rose-400" dir="ltr">❌ ${mk.bad}</div>
+                                    <button type="button" data-gshow="${idx}" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">${t.gShowFix}</button>
+                                    <div id="gmk-${idx}" class="hidden text-sm font-bold text-emerald-600 dark:text-emerald-400" dir="ltr">✅ ${mk.good}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                area.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', () => speak(b.dataset.speak)));
+                area.querySelectorAll('[data-gmcq]').forEach(b => b.addEventListener('click', () => {
+                    const idx = Number(b.dataset.gmcq), val = b.dataset.val;
+                    const fb = document.getElementById(`gmcq-fb-${idx}`);
+                    if (val === g.mcq[idx].ans) {
+                        fb.textContent = t.correct;
+                        fb.className = 'text-xs font-bold text-emerald-600';
+                        addXP(10);
+                    } else {
+                        fb.textContent = t.wrong;
+                        fb.className = 'text-xs font-bold text-rose-600';
+                    }
+                }));
+                area.querySelectorAll('[data-gshow]').forEach(b => b.addEventListener('click', () => {
+                    document.getElementById(`gmk-${b.dataset.gshow}`).classList.toggle('hidden');
+                }));
+                return;
+            }
+
+            if (state.tab === 'verbs') {
+                const list = IRREGULAR_VERBS_BY_LEVEL[state.level] || IRREGULAR_VERBS_BY_LEVEL.A1;
+                area.innerHTML = `
+                    <div class="mb-3 text-xs font-bold text-slate-500 dark:text-slate-400">
+                        ${state.level} — ${list.length} ${t.tabs.verbs}
+                    </div>
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <table class="w-full text-sm text-center">
+                            <thead class="bg-slate-100 dark:bg-slate-800 font-extrabold">
+                                <tr>
+                                    <th class="p-3">V1</th>
+                                    <th class="p-3">V2 (Past)</th>
+                                    <th class="p-3">V3 (Participle)</th>
+                                    <th class="p-3">${t.translation}</th>
+                                    <th class="p-3">🔊</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${list.map(v => `
+                                    <tr class="border-t border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                                        <td class="p-3 font-extrabold text-indigo-600 dark:text-indigo-400" dir="ltr">${v.v1}</td>
+                                        <td class="p-3 font-semibold" dir="ltr">${v.v2}</td>
+                                        <td class="p-3 font-semibold" dir="ltr">${v.v3}</td>
+                                        <td class="p-3">${v[state.lang]}</td>
+                                        <td class="p-3"><button type="button" data-speak="${v.v1}, ${v.v2}, ${v.v3}" class="w-8 h-8 rounded-full bg-indigo-50 dark:bg-indigo-950 text-xs cursor-pointer">🔊</button></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+                area.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', () => speak(b.dataset.speak, 0.85)));
+                return;
+            }
+
+            if (state.tab === 'complete') {
+                const list = COMPLETE_DATA[state.level] || COMPLETE_DATA.A1;
+                area.innerHTML = list.map((item, idx) => `
+                    <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 mb-3 space-y-2">
+                        <div class="font-bold text-sm sm:text-base" dir="ltr">${idx + 1}. ${item.s}</div>
+                        <div class="flex flex-wrap gap-2">
+                            ${item.opts.map(o => `<button type="button" data-cidx="${idx}" data-val="${o}" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-950 text-xs sm:text-sm font-bold cursor-pointer" dir="ltr">${o}</button>`).join('')}
+                        </div>
+                        <div id="c-fb-${idx}" class="text-xs font-bold"></div>
+                    </div>
+                `).join('');
+                area.querySelectorAll('[data-cidx]').forEach(b => b.addEventListener('click', () => {
+                    const i = Number(b.dataset.cidx), val = b.dataset.val;
+                    const fb = document.getElementById(`c-fb-${i}`);
+                    if (val === list[i].ans) {
+                        fb.textContent = t.correct;
+                        fb.className = 'text-xs font-bold text-emerald-600';
+                        addXP(10);
+                    } else {
+                        fb.textContent = t.wrong;
+                        fb.className = 'text-xs font-bold text-rose-600';
+                    }
+                }));
+                return;
+            }
+
+            if (state.tab === 'build') {
+                const list = BUILD_DATA[state.level] || BUILD_DATA.A1;
+                const selected = list.map(() => []);
+                area.innerHTML = list.map((item, idx) => `
+                    <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 mb-3 space-y-3">
+                        <div id="build-out-${idx}" class="min-h-[40px] p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 font-bold text-sm" dir="ltr"></div>
+                        <div class="flex flex-wrap gap-2">
+                            ${item.words.map(w => `<button type="button" data-bidx="${idx}" data-word="${w}" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white text-xs sm:text-sm font-bold cursor-pointer" dir="ltr">${w}</button>`).join('')}
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" data-bcheck="${idx}" class="px-4 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">✓</button>
+                            <button type="button" data-bclear="${idx}" class="px-4 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-bold cursor-pointer">↺</button>
+                            <span id="build-fb-${idx}" class="text-xs font-bold"></span>
+                        </div>
+                    </div>
+                `).join('');
+                area.querySelectorAll('[data-bidx]').forEach(b => b.addEventListener('click', () => {
+                    const i = Number(b.dataset.bidx);
+                    selected[i].push(b.dataset.word);
+                    document.getElementById(`build-out-${i}`).textContent = selected[i].join(' ');
+                }));
+                area.querySelectorAll('[data-bclear]').forEach(b => b.addEventListener('click', () => {
+                    const i = Number(b.dataset.bclear);
+                    selected[i] = [];
+                    document.getElementById(`build-out-${i}`).textContent = '';
+                    document.getElementById(`build-fb-${i}`).textContent = '';
+                }));
+                area.querySelectorAll('[data-bcheck]').forEach(b => b.addEventListener('click', () => {
+                    const i = Number(b.dataset.bcheck);
+                    const fb = document.getElementById(`build-fb-${i}`);
+                    if (selected[i].join(' ') === list[i].target) {
+                        fb.textContent = t.correct;
+                        fb.className = 'text-xs font-bold text-emerald-600';
+                        addXP(15);
+                    } else {
+                        fb.textContent = `${t.wrong} (${list[i].target})`;
+                        fb.className = 'text-xs font-bold text-rose-600';
+                    }
+                }));
+                return;
+            }
+
+            if (state.tab === 'dictation') {
+                const list = DICTATION_DATA[state.level] || DICTATION_DATA.A1;
+                area.innerHTML = list.map((sentence, idx) => `
+                    <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 mb-3 space-y-2.5">
+                        <div class="flex items-center gap-2">
+                            <button type="button" data-speak="${sentence}" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">🔊 ${t.listen}</button>
+                            <button type="button" data-slow="${sentence}" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-bold cursor-pointer">🐢 ${t.slow}</button>
+                        </div>
+                        <input id="dict-in-${idx}" type="text" dir="ltr" placeholder="Type what you hear..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+                        <div class="flex items-center gap-2">
+                            <button type="button" data-dcheck="${idx}" class="px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">✓</button>
+                            <span id="dict-fb-${idx}" class="text-xs font-bold"></span>
+                        </div>
+                    </div>
+                `).join('');
+                area.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', () => speak(b.dataset.speak, 0.92)));
+                area.querySelectorAll('[data-slow]').forEach(b => b.addEventListener('click', () => speak(b.dataset.slow, 0.65)));
+                area.querySelectorAll('[data-dcheck]').forEach(b => b.addEventListener('click', () => {
+                    const i = Number(b.dataset.dcheck);
+                    const val = document.getElementById(`dict-in-${i}`).value.trim().toLowerCase().replace(/[.!,?]/g, '');
+                    const expected = list[i].toLowerCase().replace(/[.!,?]/g, '');
+                    const fb = document.getElementById(`dict-fb-${i}`);
+                    if (val === expected) {
+                        fb.textContent = t.correct;
+                        fb.className = 'text-xs font-bold text-emerald-600';
+                        addXP(15);
+                    } else {
+                        fb.textContent = `${t.wrong} → "${list[i]}"`;
+                        fb.className = 'text-xs font-bold text-rose-600';
+                    }
+                }));
+                return;
+            }
+
+            if (state.tab === 'reading') {
+                const list = READING_DATA[state.level] || READING_DATA.A1;
+                let rIdx = 0;
+                const renderReading = () => {
+                    const r = list[rIdx];
+                    area.innerHTML = `
+                        <div class="space-y-4">
+                            <div class="flex flex-wrap gap-2">
+                                ${list.map((item, i) => `
+                                    <button type="button" data-rswitch="${i}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer border ${
+                                        i === rIdx
+                                            ? 'bg-indigo-600 text-white border-indigo-600'
+                                            : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+                                    }">${i + 1}. ${item.title}</button>
+                                `).join('')}
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400" dir="ltr">${r.title}</h3>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" data-speak="${r.text}" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">🔊 ${t.listen}</button>
+                                    <button type="button" data-slow="${r.text}" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-bold cursor-pointer">🐢 ${t.slow}</button>
+                                </div>
+                            </div>
+                            <p class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 text-sm sm:text-base leading-relaxed" dir="ltr">${r.text}</p>
+                            <div class="space-y-3">
+                                ${r.questions.map((q, qi) => `
+                                    <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+                                        <div class="font-bold text-sm" dir="ltr">${qi + 1}. ${q.text}</div>
+                                        <div class="flex flex-wrap gap-2">
+                                            ${q.opts.map((o, oi) => `<button type="button" data-rq="${qi}" data-oi="${oi}" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-950 text-xs font-bold cursor-pointer" dir="ltr">${o}</button>`).join('')}
+                                        </div>
+                                        <div id="rq-fb-${qi}" class="text-xs font-bold"></div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                    area.querySelectorAll('[data-rswitch]').forEach(b => b.addEventListener('click', () => {
+                        rIdx = Number(b.dataset.rswitch);
+                        renderReading();
+                    }));
+                    area.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', () => speak(b.dataset.speak, 0.88)));
+                    area.querySelectorAll('[data-slow]').forEach(b => b.addEventListener('click', () => speak(b.dataset.slow, 0.65)));
+                    area.querySelectorAll('[data-rq]').forEach(b => b.addEventListener('click', () => {
+                        const qi = Number(b.dataset.rq), oi = Number(b.dataset.oi);
+                        const fb = document.getElementById(`rq-fb-${qi}`);
+                        if (oi === r.questions[qi].ans) {
+                            fb.textContent = t.correct;
+                            fb.className = 'text-xs font-bold text-emerald-600';
+                            addXP(15);
+                        } else {
+                            fb.textContent = t.wrong;
+                            fb.className = 'text-xs font-bold text-rose-600';
+                        }
+                    }));
+                };
+                renderReading();
+                return;
+            }
+
+            if (state.tab === 'privacy') {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-extrabold">🔒 ${t.tabs.privacy}</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            ${t.privacyDesc}
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="export-json-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold cursor-pointer">${t.exportJson}</button>
+                            <button id="reset-state-btn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs sm:text-sm font-bold cursor-pointer">${t.resetState}</button>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('export-json-btn').addEventListener('click', () => {
+                    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'englishflow-backup.json';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                });
+                document.getElementById('reset-state-btn').addEventListener('click', () => {
+                    localStorage.removeItem(STORAGE_KEY);
+                    location.reload();
+                });
+                return;
+            }
+
+            if (state.tab === 'quiz') {
+                const qList = QUIZ_BANK.filter(q => q.lvl === state.level);
+                const list = qList.length ? qList : QUIZ_BANK.slice(0, 6);
+                let qIdx = 0;
+                let qScore = 0;
+                let answered = false;
+
+                const renderQuestion = () => {
+                    if (qIdx >= list.length) {
+                        const pct = Math.round((qScore / list.length) * 100);
+                        area.innerHTML = `
+                            <div class="text-center py-8 space-y-4">
+                                <div class="text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">${qScore} / ${list.length} (${pct}%)</div>
+                                <p class="text-sm font-bold text-slate-600 dark:text-slate-300">
+                                    ${pct >= 60 ? t.qPass : t.qRetryMsg}
+                                </p>
+                                <button id="quiz-restart" type="button" class="px-5 py-2.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm cursor-pointer">${t.qRestart}</button>
+                            </div>
+                        `;
+                        document.getElementById('quiz-restart').addEventListener('click', () => {
+                            qIdx = 0; qScore = 0; answered = false;
+                            renderQuestion();
+                        });
+                        return;
+                    }
+
+                    const q = list[qIdx];
+                    area.innerHTML = `
+                        <div class="max-w-xl mx-auto space-y-4 py-2">
+                            <div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
+                                <span>${state.level} — ${qIdx + 1} / ${list.length}</span>
+                                <span>⭐ ${qScore}</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <div class="h-full bg-indigo-600 transition-all" style="width:${((qIdx + 1) / list.length) * 100}%"></div>
+                            </div>
+                            <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 space-y-4">
+                                <div class="text-lg font-extrabold" dir="ltr">${q.q}</div>
+                                <div class="grid gap-2.5">
+                                    ${q.opts.map((o, oi) => `<button type="button" data-oi="${oi}" class="q-opt w-full text-center p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 font-bold text-sm transition cursor-pointer" dir="ltr">${o}</button>`).join('')}
+                                </div>
+                                <div id="q-step-fb" class="text-sm font-bold min-h-[20px]"></div>
+                                <div class="flex justify-end">
+                                    <button id="q-next-btn" type="button" class="hidden px-5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm cursor-pointer">${t.next}</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    area.querySelectorAll('.q-opt').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            if (answered) return;
+                            answered = true;
+                            const oi = Number(btn.dataset.oi);
+                            const fb = document.getElementById('q-step-fb');
+                            if (oi === q.ans) {
+                                qScore++;
+                                btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+                                fb.textContent = t.correct;
+                                fb.className = 'text-sm font-bold text-emerald-600';
+                                addXP(10);
+                            } else {
+                                btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+                                fb.textContent = `${t.wrong} → "${q.opts[q.ans]}"`;
+                                fb.className = 'text-sm font-bold text-rose-600';
+                            }
+                            document.getElementById('q-next-btn').classList.remove('hidden');
+                        });
+                    });
+
+                    document.getElementById('q-next-btn').addEventListener('click', () => {
+                        qIdx++;
+                        answered = false;
+                        renderQuestion();
+                    });
+                };
+
+                renderQuestion();
+            }
+        }
+
+        // === MODALS LOGIC ===
+        function openDailyChallenge() {
+            const modal = document.getElementById('dc-modal');
+            const body = document.getElementById('dc-body');
+            const dayNum = Math.floor(Date.now() / 86400000);
+            const startIdx = (dayNum * 3) % DAILY_CHALLENGE_POOL.length;
+            const questions = [
+                DAILY_CHALLENGE_POOL[startIdx % DAILY_CHALLENGE_POOL.length],
+                DAILY_CHALLENGE_POOL[(startIdx + 1) % DAILY_CHALLENGE_POOL.length],
+                DAILY_CHALLENGE_POOL[(startIdx + 2) % DAILY_CHALLENGE_POOL.length]
+            ];
+            let idx = 0;
+            let score = 0;
+            const render = () => {
+                if (idx >= questions.length) {
+                    addXP(30);
+                    body.innerHTML = `<div class="text-center py-6 space-y-2"><div class="text-2xl font-extrabold text-indigo-600">${score} / 3</div><div class="font-extrabold text-emerald-600">${UI[state.lang].dcDone}</div></div>`;
+                    return;
+                }
+                const q = questions[idx];
+                body.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="text-xs font-bold text-slate-400">${idx + 1} / 3</div>
+                        <div class="text-base font-extrabold" dir="ltr">${q.q}</div>
+                        <div class="grid gap-2">
+                            ${q.opts.map((o, i) => `<button type="button" data-dc="${i}" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white font-bold text-sm transition cursor-pointer" dir="ltr">${o}</button>`).join('')}
+                        </div>
+                    </div>
+                `;
+                body.querySelectorAll('[data-dc]').forEach(btn => btn.addEventListener('click', () => {
+                    if (Number(btn.dataset.dc) === q.ans) score++;
+                    idx++;
+                    render();
+                }));
+            };
+            render();
+            modal.classList.remove('hidden');
+        }
+
+        function openPlacementTest() {
+            const modal = document.getElementById('pt-modal');
+            const body = document.getElementById('pt-body');
+            let idx = 0, score = 0;
+            const render = () => {
+                if (idx >= PLACEMENT_QUESTIONS.length) {
+                    const rec = score >= 9 ? 'C1' : score >= 7 ? 'B2' : score >= 5 ? 'B1' : score >= 3 ? 'A2' : 'A1';
+                    body.innerHTML = `
+                        <div class="text-center py-4 space-y-3">
+                            <p class="text-sm font-semibold">${UI[state.lang].ptResult}</p>
+                            <div class="text-4xl font-extrabold text-indigo-600">${rec}</div>
+                            <p class="text-xs font-bold text-slate-500">${score} / ${PLACEMENT_QUESTIONS.length}</p>
+                            <button id="pt-go" type="button" class="px-5 py-2.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm cursor-pointer">${UI[state.lang].goLevel} ${rec}</button>
+                        </div>
+                    `;
+                    document.getElementById('pt-go').addEventListener('click', () => {
+                        state.level = rec;
+                        saveState();
+                        renderLevels();
+                        renderContent();
+                        modal.classList.add('hidden');
+                    });
+                    return;
+                }
+                const q = PLACEMENT_QUESTIONS[idx];
+                body.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="text-xs font-bold text-slate-400">${idx + 1} / ${PLACEMENT_QUESTIONS.length}</div>
+                        <div class="text-base font-extrabold" dir="ltr">${q.q}</div>
+                        <div class="grid gap-2">
+                            ${q.opts.map((o, i) => `<button type="button" data-pt="${i}" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white font-bold text-sm transition cursor-pointer" dir="ltr">${o}</button>`).join('')}
+                        </div>
+                    </div>
+                `;
+                body.querySelectorAll('[data-pt]').forEach(btn => btn.addEventListener('click', () => {
+                    if (Number(btn.dataset.pt) === q.ans) score++;
+                    idx++;
+                    render();
+                }));
+            };
+            render();
+            modal.classList.remove('hidden');
+        }
+
+        function openDialogues() {
+            const modal = document.getElementById('dlg-modal');
+            const body = document.getElementById('dlg-body');
+            const lines = DIALOGUES[state.level] || DIALOGUES.A1;
+
+            function speakDialogueLine(text, who) {
+                if (!('speechSynthesis' in window)) return;
+                if (!availableVoices.length) loadVoices();
+                const langPrefix = state.accent.toLowerCase();
+                const matching = availableVoices.filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(langPrefix));
+                const candidates = matching.length
+                    ? matching
+                    : availableVoices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+
+                const highQualityRe = /natural|neural|google|microsoft|sonia|libby|ryan|aria|guy|jenny/i;
+                const voiceA = candidates.find(v => highQualityRe.test(v.name)) || candidates[0] || null;
+                const voiceB = candidates.find(v => v !== voiceA && highQualityRe.test(v.name))
+                    || candidates.find(v => v !== voiceA)
+                    || voiceA;
+
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = state.accent;
+                u.rate = state.accent === 'en-GB' ? 0.86 : 0.88; // Clear, natural conversational speed
+                u.pitch = who === 'B' ? (voiceB !== voiceA ? 1.0 : 1.06) : 1.0; // Natural pitch without robotic distortion
+                u.volume = 1.0;
+                const chosen = who === 'B' ? voiceB : voiceA;
+                if (chosen) u.voice = chosen;
+                window.speechSynthesis.speak(u);
+            }
+
+            body.innerHTML = `
+                <button id="dlg-play-all" type="button" class="w-full py-2.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm cursor-pointer">${UI[state.lang].listenAll}</button>
+                <div class="space-y-2.5">
+                    ${lines.map((l, idx) => `
+                        <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-between gap-2" dir="ltr">
+                            <div><span class="font-extrabold ${l.who === 'B' ? 'text-emerald-600 dark:text-emerald-400' : 'text-indigo-600 dark:text-indigo-400'}">${l.who}:</span> <span class="text-sm font-semibold">${l.line}</span></div>
+                            <button type="button" data-dline="${idx}" class="w-7 h-7 rounded-full bg-white dark:bg-slate-700 text-xs cursor-pointer">🔊</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            document.getElementById('dlg-play-all').addEventListener('click', () => {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                lines.forEach(l => speakDialogueLine(l.line, l.who));
+            });
+            body.querySelectorAll('[data-dline]').forEach(b => b.addEventListener('click', () => {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                const l = lines[Number(b.dataset.dline)];
+                speakDialogueLine(l.line, l.who);
+            }));
+            modal.classList.remove('hidden');
+        }
+
+        // === EVENTS ===
+        document.getElementById('wotd-speak').addEventListener('click', () => speak(getWordOfTheDay().en, 0.92));
+        document.getElementById('wotd-slow').addEventListener('click', () => speak(getWordOfTheDay().en, 0.65));
+        document.getElementById('accent-btn').addEventListener('click', () => {
+            state.accent = state.accent === 'en-US' ? 'en-GB' : 'en-US';
+            saveState();
+            updateHeaderStats();
+        });
+        document.getElementById('daily-goal-btn').addEventListener('click', () => {
+            const steps = [5, 10, 15];
+            state.dailyGoal = steps[(steps.indexOf(state.dailyGoal) + 1) % steps.length];
+            saveState();
+            updateHeaderStats();
+        });
+        document.getElementById('theme-btn').addEventListener('click', () => {
+            state.dark = !state.dark;
+            saveState();
+            applyLanguage();
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
+            state.lang = btn.dataset.lang;
+            saveState();
+            applyLanguage();
+        }));
+        document.getElementById('daily-challenge-btn').addEventListener('click', openDailyChallenge);
+        document.getElementById('dc-close').addEventListener('click', () => document.getElementById('dc-modal').classList.add('hidden'));
+        document.getElementById('placement-test-btn').addEventListener('click', openPlacementTest);
+        document.getElementById('pt-close').addEventListener('click', () => document.getElementById('pt-modal').classList.add('hidden'));
+        document.getElementById('dialogues-btn').addEventListener('click', openDialogues);
+        document.getElementById('dlg-close').addEventListener('click', () => document.getElementById('dlg-modal').classList.add('hidden'));
+
+        // === INIT ===
+        loadState();
+        applyLanguage();
+
+        // === REGISTER PWA SERVICE WORKER ===
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
