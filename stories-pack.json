@@ -1,0 +1,190 @@
+{
+  "version": "1.0.0",
+  "accents": {
+    "uk": { "label": "UK", "lang": "en-GB", "normalRate": 0.92, "slowRate": 0.72 },
+    "us": { "label": "US", "lang": "en-US", "normalRate": 0.92, "slowRate": 0.72 }
+  },
+  "languages": ["ar", "fr", "es"],
+  "levels": {
+    "A1": [
+      {
+        "id": "a1-kids-mateo-claire",
+        "ageGroup": "3-10",
+        "title": "The Red Ball by the Gate",
+        "audio": { "defaultAccent": "us", "accents": ["en-GB", "en-US"], "normalRate": 0.9, "slowRate": 0.7 },
+        "tense": {
+          "name": "Present Simple",
+          "ar": "المضارع البسيط (Present Simple) لوصف مشهد يومي واضح ومباشر.",
+          "fr": "Présent simple pour décrire une scène quotidienne claire.",
+          "es": "Presente simple para describir una escena cotidiana clara."
+        },
+        "lines": [
+          "Early in the morning, the sun warms the quiet street outside Mateo's house.",
+          "Mateo stands by the wooden gate holding a bright red ball, his sneakers dusted with dry sand.",
+          "Across the narrow lane, his friend Claire waves from the shade of an olive tree.",
+          "Mateo steps onto the pavement and walks toward her, listening to birds singing in the branches.",
+          "\"Come here, let's play ball before school,\" Mateo calls out with a wide grin.",
+          "Claire jogs over, her backpack bouncing on her shoulders.",
+          "\"Wait, my little brother dropped his toy near the hedge,\" she says, pointing at a small blue car stuck under the leaves.",
+          "Mateo kneels on the grass and reaches carefully with one hand.",
+          "The toy rolls out cleanly, and Claire sighs with relief.",
+          "\"Thank you for helping me find it,\" she says softly.",
+          "They toss the red ball back and forth until the school bell rings."
+        ],
+        "vocabulary": {
+          "ar": [
+            { "en": "gate", "tr": "بوابة" },
+            { "en": "shade", "tr": "ظل" },
+            { "en": "kneels", "tr": "يجثو على ركبتيه" }
+          ],
+          "fr": [
+            { "en": "gate", "tr": "portail" },
+            { "en": "shade", "tr": "ombre" },
+            { "en": "kneels", "tr": "s'agenouille" }
+          ],
+          "es": [
+            { "en": "gate", "tr": "verja" },
+            { "en": "shade", "tr": "sombra" },
+            { "en": "kneels", "tr": "se arrodilla" }
+          ]
+        },
+        "quiz": [
+          {
+            "q": { "en": "Where is Mateo at the start?", "ar": "أين يوجد ماتيو في البداية؟", "fr": "Où est Mateo au début ?", "es": "¿Dónde está Mateo al inicio?" },
+            "options": ["By the wooden gate", "Inside the classroom", "On the bus"],
+            "correctIndex": 0
+          },
+          {
+            "q": { "en": "What is stuck under the leaves?", "ar": "ما الذي علق تحت الأوراق؟", "fr": "Qu'est-ce qui est coincé sous les feuilles ?", "es": "¿Qué está atrapado bajo las hojas?" },
+            "options": ["A yellow hat", "A small blue toy car", "A lunchbox"],
+            "correctIndex": 1
+          },
+          {
+            "q": { "en": "Why do they stop playing?", "ar": "لماذا يتوقفان عن اللعب؟", "fr": "Pourquoi arrêtent-ils de jouer ?", "es": "¿Por qué dejan de jugar?" },
+            "options": ["It starts snowing", "The school bell rings", "They go home"],
+            "correctIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "a1-youth-sofia-liam",
+        "ageGroup": "10-30",
+        "title": "Rain at the Bus Stop",
+        "audio": { "defaultAccent": "us", "accents": ["en-GB", "en-US"], "normalRate": 0.92, "slowRate": 0.72 },
+        "tense": {
+          "name": "Present Simple",
+          "ar": "المضارع البسيط لسرد موقف يومي مع حركة سريعة.",
+          "fr": "Présent simple pour raconter une situation quotidienne.",
+          "es": "Presente simple para narrar una situación cotidiana."
+        },
+        "lines": [
+          "Dark clouds gather over the avenue as students hurry toward the glass bus shelter.",
+          "Sofia adjusts her notebook under her coat, watching puddles form along the curb.",
+          "Next to her, Liam checks his watch and taps his foot on the wet tiles.",
+          "A cyclist splashes past, sending a cool mist into the air.",
+          "\"Do you think the bus is still coming?\" Liam asks, squinting down the road.",
+          "\"Yes, the live map says two minutes,\" Sofia replies, leaning against the metal post.",
+          "Suddenly, a thin envelope slips from Liam's bag and slides toward the drain.",
+          "Sofia steps forward quickly and catches it with the tip of her shoe.",
+          "\"Good save—that's my internship contract,\" Liam laughs, pulling it safely inside.",
+          "The bus hisses to a stop, and they climb aboard together."
+        ],
+        "vocabulary": {
+          "ar": [
+            { "en": "shelter", "tr": "موقف مغطى" },
+            { "en": "puddles", "tr": "برك ماء" },
+            { "en": "internship", "tr": "تدريب مهني" }
+          ],
+          "fr": [
+            { "en": "shelter", "tr": "abri" },
+            { "en": "puddles", "tr": "flaques d'eau" },
+            { "en": "internship", "tr": "stage" }
+          ],
+          "es": [
+            { "en": "shelter", "tr": "refugio" },
+            { "en": "puddles", "tr": "charcos" },
+            { "en": "internship", "tr": "prácticas" }
+          ]
+        },
+        "quiz": [
+          {
+            "q": { "en": "Where are Sofia and Liam waiting?", "ar": "أين ينتظر صوفيا وليام؟", "fr": "Où attendent Sofia et Liam ?", "es": "¿Dónde esperan Sofía y Liam?" },
+            "options": ["At a train station", "At the bus shelter", "In a library"],
+            "correctIndex": 1
+          },
+          {
+            "q": { "en": "What slips out of Liam's bag?", "ar": "ما الذي ينزلق من حقيبة ليام؟", "fr": "Qu'est-ce qui glisse du sac de Liam ?", "es": "¿Qué se desliza de la bolsa de Liam?" },
+            "options": ["His internship contract", "A house key", "An umbrella"],
+            "correctIndex": 0
+          },
+          {
+            "q": { "en": "How does Sofia save it?", "ar": "كيف تنقذه صوفيا؟", "fr": "Comment Sofia le sauve-t-elle ?", "es": "¿Cómo lo salva Sofía?" },
+            "options": ["She calls a taxi", "She catches it with her shoe", "She asks the driver"],
+            "correctIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "a1-adults-henri-clara",
+        "ageGroup": "30+",
+        "title": "The Last Table by the Window",
+        "audio": { "defaultAccent": "gb", "accents": ["en-GB", "en-US"], "normalRate": 0.92, "slowRate": 0.72 },
+        "tense": {
+          "name": "Present Simple",
+          "ar": "المضارع البسيط لوصف أجواء المساء الهادئة.",
+          "fr": "Présent simple pour décrire l'ambiance du soir.",
+          "es": "Presente simple para describir el ambiente de la tarde."
+        },
+        "lines": [
+          "Evening settles over the quiet bakery as warm light spills onto the sidewalk.",
+          "Henri pauses at the entrance, shaking a few drops of mist from his scarf before choosing the last table by the window.",
+          "Through the glass, commuters hurry home with briefcases and grocery bags.",
+          "Clara, the baker, sets down a mug of herbal tea and wipes the wooden counter.",
+          "\"Long day at the office?\" she asks gently.",
+          "\"Exhausting, especially the afternoon meeting,\" Henri admits, wrapping his hands around the warm cup.",
+          "He opens a small notebook to jot down tomorrow's errands, noticing a folded receipt left by the previous guest.",
+          "Clara checks the number and smiles: \"That belongs to Mr. Rossi from next door; I'll keep it safe.\"",
+          "Henri takes a slow sip, feeling the tension leave his shoulders."
+        ],
+        "vocabulary": {
+          "ar": [
+            { "en": "commuters", "tr": "المتنقلون يومياً" },
+            { "en": "errands", "tr": "مشاروير" },
+            { "en": "tension", "tr": "توتر" }
+          ],
+          "fr": [
+            { "en": "commuters", "tr": "navetteurs" },
+            { "en": "errands", "tr": "courses" },
+            { "en": "tension", "tr": "tension" }
+          ],
+          "es": [
+            { "en": "commuters", "tr": "viajeros diarios" },
+            { "en": "errands", "tr": "recados" },
+            { "en": "tension", "tr": "tensión" }
+          ]
+        },
+        "quiz": [
+          {
+            "q": { "en": "Where does Henri sit?", "ar": "أين يجلس هنري؟", "fr": "Où s'assoit Henri ?", "es": "¿Dónde se sienta Henri?" },
+            "options": ["By the front door", "At the last table by the window", "At the counter"],
+            "correctIndex": 1
+          },
+          {
+            "q": { "en": "What does Clara bring him?", "ar": "ماذا تقدم له كلارا؟", "fr": "Que lui apporte Clara ?", "es": "¿Qué le lleva Clara?" },
+            "options": ["A mug of herbal tea", "A slice of pizza", "A cold soda"],
+            "correctIndex": 0
+          },
+          {
+            "q": { "en": "What does Henri notice?", "ar": "ماذا يلاحظ هنري؟", "fr": "Que remarque Henri ?", "es": "¿Qué nota Henri?" },
+            "options": ["A folded receipt", "A pair of glasses", "A train ticket"],
+            "correctIndex": 0
+          }
+        ]
+      }
+    ],
+    "A2": [],
+    "B1": [],
+    "B2": [],
+    "C1": []
+  }
+}
